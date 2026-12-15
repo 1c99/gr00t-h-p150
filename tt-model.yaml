@@ -1,0 +1,173 @@
+# SPDX-License-Identifier: Apache-2.0
+# tt-model-manager container manifest (schema 5.1): GR00T-H-N1.7 (NVIDIA, a 3B surgical vision-language-action
+# policy) on one Tenstorrent Blackhole p150, served by its own FastAPI app (kind tt-dit-server).
+#   python -c "from tt_kernel.container_manifest import load_container_manifest as L; L('tt-model.yaml', check_sources=True)"
+schema: "5.1"
+
+repo: "1c99/gr00t-h-p150"
+name: "gr00t-h-p150"
+
+# A pointer, never baked into the image. The app also fetches the Qwen3-VL config, tokenizer and image-processor
+# files (Qwen/Qwen3-VL-2B-Instruct at a pinned revision, Apache-2.0, a few MB) on first start.
+weights:
+  repo: "nvidia/GR00T-H-N1.7"
+  revision: "04938f866d67568a28a7ea429216b325768ba834"
+  allow_patterns: ["config.json", "embodiment_id.json", "processor_config.json", "statistics.json",
+                   "model.safetensors.index.json", "model-00001-of-00002.safetensors",
+                   "model-00002-of-00002.safetensors"]
+
+kind: tt-dit-server
+arch: blackhole
+
+source:
+  tt_metal: {repo: "https://github.com/tenstorrent/tt-metal.git", ref: "18b718f8cc9c9f15ecec754e28489d1dc915dd81"}
+  # The import closure of tt_gr00t_h in tt-metal's models/: the tt_dit Qwen3-VL vision tower and text decoder.
+  code:
+    - models/common/utility_functions.py
+    - models/tt_dit/blocks/rope.py
+    - models/tt_dit/encoders/__init__.py
+    - models/tt_dit/encoders/qwen3vl/model_qwen3vl.py
+    - models/tt_dit/encoders/qwen3vl/vision_qwen3vl.py
+    - models/tt_dit/encoders/transformer.py
+    - models/tt_dit/layers/embeddings.py
+    - models/tt_dit/layers/linear.py
+    - models/tt_dit/layers/lora.py
+    - models/tt_dit/layers/module.py
+    - models/tt_dit/layers/normalization.py
+    - models/tt_dit/parallel/config.py
+    - models/tt_dit/parallel/manager.py
+    - models/tt_dit/utils/matmul.py
+    - models/tt_dit/utils/mochi.py
+    - models/tt_dit/utils/padding.py
+    - models/tt_dit/utils/progress.py
+    - models/tt_dit/utils/substate.py
+    - models/tt_dit/utils/tensor.py
+    - models/tt_dit/utils/tracing.py
+    - models/tt_dit/utils/walltime.py
+  extra_code:
+    - root: code
+      paths: [tt_gr00t_h, scripts, PYTHON.md]
+  ubuntu: "22.04"
+  python: "3.12"
+
+runtime:
+  app: "tt_gr00t_h.server.app:app"
+  mesh_shape_env: TT_MESH_SHAPE
+  packages:
+    - "numpy>=1.24.4,<2"
+    - huggingface_hub
+    - safetensors
+    - "transformers>=5.12,<6"
+    - torchvision
+    - scipy
+
+serve:
+  port: 20000
+  hardware: p150
+  mesh_device: P150
+  env:
+    TT_WEIGHTS_REVISION: "04938f866d67568a28a7ea429216b325768ba834"
+    TT_METAL_VISIBLE_DEVICES: "0"
+    GR00T_H_BACKEND: "tt"
+    GR00T_H_EMBODIMENT: "ucb_dvrk"
+    GR00T_H_TRACE: "1"
+
+serve_profiles:
+  - name: fast
+    description: "bfloat8_b action-head matmul weights, HiFi2 matmuls with fp32 accumulation; backbone linears at tt_dit's HiFi2 default"
+    env: {GR00T_H_PROFILE: fast}
+  - name: accurate
+    description: "bf16 weights; action-head matmuls, attention and LayerNorm at HiFi4 with fp32 accumulation; backbone linears and the vision patch embedding at HiFi4"
+    env: {GR00T_H_PROFILE: accurate}
+default_profile: accurate
+
+# Run inside the finished image: no device, no weights.
+verify:
+  - "import tt_gr00t_h.server.app as a; assert a.app"
+  - "from tt_gr00t_h.server.app import parse_mesh_shape as p; assert p('1x1') == (1, 1)"
+  - "import numpy; assert int(numpy.__version__.split('.')[0]) < 2, numpy.__version__"
+  - "import numpy, torch, torchvision, scipy, PIL, safetensors, huggingface_hub, transformers, fastapi, uvicorn, pydantic"
+  - "from tt_gr00t_h.arch import GR00T_H_REVISION as r; assert r == '04938f866d67568a28a7ea429216b325768ba834'"
+  - "from tt_gr00t_h.tt.profiles import PROFILES; assert set(PROFILES) == {'fast', 'accurate'}"
+  - "from models.tt_dit.encoders.qwen3vl.model_qwen3vl import Qwen3VlTextEncoder; from models.tt_dit.encoders.qwen3vl.vision_qwen3vl import Qwen3VlVisionModel"
+
+card:
+  attribution: >-
+    Derived from [nvidia/GR00T-H-N1.7](https://huggingface.co/nvidia/GR00T-H-N1.7) by NVIDIA, unmodified weights,
+    and NVIDIA's GR00T-H code (github.com/NVIDIA-Medtech/GR00T-H). See the original model card for training data,
+    embodiments and evaluation.
+  description: >-
+    GR00T-H-N1.7, a 3B-parameter vision-language-action policy for surgical robots: a Qwen3-VL vision tower and the
+    first 16 layers of its language model encode the endoscope image and the instruction, and a 32-block
+    diffusion transformer turns them into a chunk of 50 future actions in 4 flow-matching steps. This package
+    serves the UC Berkeley dVRK embodiment (`ucb_dvrk`): one left endoscope camera, two PSM arms. One observation
+    goes in (camera frame, joint and Cartesian state, instruction); out comes the action chunk as absolute PSM poses
+    (xyz in metres, quaternion xyzw) and jaw angles for the next 50 steps at 30 Hz.
+  intended_use: >-
+    Research on surgical robot learning: running the released policy on recorded or simulated dVRK observations,
+    comparing it with other policies, and studying its outputs. Not for controlling a robot on a patient, and not
+    for patient care.
+  quickstart: |
+    Post the shipped sample (a frame of the Open-H UCB debridement test split, CC-BY-4.0) to `/predict` on the
+    server port:
+
+    ```bash
+    BASE=https://huggingface.co/1c99/gr00t-h-p150/resolve/main/code/tt_gr00t_h/samples
+    curl -sLO $BASE/ucb_565_00060.png && curl -sLO $BASE/ucb_565_00060.json
+    python - <<'EOF' > req.json
+    import base64, json
+    m = json.load(open("ucb_565_00060.json"))
+    img = base64.b64encode(open("ucb_565_00060.png", "rb").read()).decode()
+    print(json.dumps({"images": {"camera_left": img}, "state": m["state"], "instruction": m["instruction"], "seed": 0}))
+    EOF
+    curl -s localhost:20000/predict -H 'Content-Type: application/json' -d @req.json
+    ```
+  usage: |
+    `POST /predict` takes one observation as JSON: `images` (`camera_left`: base64 of a PNG or JPEG frame),
+    `state` (`psm1_joints` and `psm2_joints`, 7 values each; `psm1_gripper`, `psm2_gripper`, 1 each; `psm1_pose`,
+    `psm2_pose`, xyz + quaternion xyzw, 7 each), `instruction`, and an optional `seed` for the flow-matching noise.
+    It returns
+    `{"model", "backend", "profile", "embodiment", "seed", "action_horizon": 50, "actions": {"psm1_pose": [[...] x 50], "psm1_gripper": [...], "psm2_pose": [...], "psm2_gripper": [...]}, "timing_ms": {"model_call": "...", "total": "..."}}`.
+    The same seed gives the same chunk. `GET /health` and `GET /info` report the server state and the expected
+    inputs. From Python, `tt_gr00t_h.Gr00tH.from_pretrained(backend="tt")` returns a policy object that takes the
+    same inputs (`PYTHON.md`).
+  performance: |
+    Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.
+
+    ### Speed on a p150
+
+    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence in `packaging/evidence/p150/wavefive-r7-9700x/`; `docs/PERFORMANCE.md` has every row with its N, p90 and evidence file.
+
+    - Action chunk, device trace replay (p50, N=50): 65.5 ms (`fast`), 68.8 ms (`accurate`)
+    - Traced call with input upload and action readback (p50, N=50): 66.7 ms (`fast`), 69.9 ms (`accurate`)
+    - Device eager graph, inputs on the device (p50, N=50): 71.8 ms (`fast`), 74.1 ms (`accurate`)
+    - Python `Gr00tH(...)` call, traced (p50, N=50): 70.0 ms (`fast`), 72.7 ms (`accurate`)
+    - Served `POST /predict`, client wall (p50, N=50): 99.1 ms (`fast`), 102.3 ms (`accurate`)
+  limitations: |
+    - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
+    - Research use only. Not for controlling a robot on a patient. NVIDIA describes the released policy as a research model.
+    - One embodiment, `ucb_dvrk`, with the left camera only. The host decoder refuses an embodiment it does not port.
+    - Batch 1. Each prompt layout builds its own device constants on first use, and with trace on one trace is live at a time.
+    - Agreement with fp32 was measured on six observations of one task. No rollout ran, so task success was not measured.
+    - On an x86 host the package refuses the scalar ATen CPU kernels (`ATEN_CPU_CAPABILITY=default`). Hosts that are not x86 were not compared.
+  licensing: |
+    - Weights: [nvidia/GR00T-H-N1.7](https://huggingface.co/nvidia/GR00T-H-N1.7) at commit `04938f866d67568a28a7ea429216b325768ba834`, NVIDIA Open Model License, downloaded at serve time, not redistributed here. Qwen3-VL configuration and tokenizer files: [Qwen/Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct) at commit `89644892e4d85e24eaac8bacfd4f463576704203`, Apache-2.0, downloaded at serve time.
+    - Upstream code: the host preprocessing, the action decoder and the fp32 action-head reference are written from NVIDIA's GR00T-H code ([NVIDIA-Medtech/GR00T-H](https://github.com/NVIDIA-Medtech/GR00T-H) at commit `d8369db7c85ae0ae9f2cbd08b5ec2ca52d69af55`, Apache-2.0), attributed per file. The action-head reference also follows the [diffusers](https://github.com/huggingface/diffusers) modules that code builds on (Timesteps, TimestepEmbedding, Attention, FeedForward; Apache-2.0). transformers (Apache-2.0) is a dependency.
+    - Port and serving code (`code/`): Apache-2.0.
+    - tt-metal: v0.81.0-rc1 (`18b718f8cc9c9f15ecec754e28489d1dc915dd81`), Apache-2.0, unmodified; the backbone runs its `models/tt_dit` Qwen3-VL modules.
+    - Samples: `code/tt_gr00t_h/samples/ucb_565_00060.png` and its state are frame 60 of test episode 565 of the "DVRK Surgical Debridement Dataset" (Kush Hari, Ziyang Chen, Ria Jain, Preethi Satish, Sareena Mann, Ken Goldberg; UC Berkeley, 2025), part of [nvidia/PhysicalAI-Robotics-Open-H-Embodiment](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Open-H-Embodiment), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The frame is unchanged; the state is read from the episode's parquet file.
+    - Media: none shipped.
+  related: |
+    - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
+    - [1c99/medsam-p150](https://huggingface.co/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
+    - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150.
+    - [1c99/medgemma-4b-p150](https://huggingface.co/1c99/medgemma-4b-p150): MedGemma 4B medical image-text model on the p150.
+    - [1c99/flexray-p150](https://huggingface.co/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
+    - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 pathology tile encoder on the p150.
+  license:
+    id: other
+    name: NVIDIA Open Model License
+    link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+  pipeline_tag: "robotics"
+  base_model:
+    - "nvidia/GR00T-H-N1.7"

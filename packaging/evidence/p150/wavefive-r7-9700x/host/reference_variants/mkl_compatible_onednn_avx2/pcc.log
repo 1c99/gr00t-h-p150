@@ -1,0 +1,42 @@
+..                                                                       [100%]
+==================================== PASSES ====================================
+___________________ test_stages_meet_frozen_gates[accurate] ____________________
+----------------------------- Captured stderr call -----------------------------
+2026-12-11 19:58:14.446 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 1536, 1024) on 11x10 core grid; using default 8x8x8
+2026-12-11 19:58:14.453 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 1024, 3072) on 11x10 core grid; using default 8x8x8
+2026-12-11 19:58:14.461 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 1024, 1024) on 11x10 core grid; using default 8x8x8
+2026-12-11 19:58:14.464 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 1024, 4096) on 11x10 core grid; using default 8x8x8
+2026-12-11 19:58:14.467 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 4096, 1024) on 11x10 core grid; using default 8x8x8
+=========================== short test summary info ============================
+PASSED code/tt_gr00t_h/tests/test_pcc_device.py::test_stages_meet_frozen_gates[accurate]
+PASSED code/tt_gr00t_h/tests/test_pcc_device.py::test_stages_meet_frozen_gates[fast]
+2 passed in 14.42s
+nanobind: leaked 2 instances!
+ - leaked instance 0x77431020bdf8 of type "ttnn._ttnn.tensor.CoreRangeSet"
+ - leaked instance 0x774329ce7f68 of type "ttnn._ttnn.tensor.MemoryConfig"
+nanobind: leaked 17 types!
+ - leaked type "UnaryOpType"
+ - leaked type "Layout"
+ - leaked type "ttnn._ttnn.tensor.CoreRangeSet"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulMultiCoreReuseProgramConfig"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulProgramConfig"
+ - leaked type "ttnn._ttnn.tensor.Tensor"
+ - leaked type "TensorMemoryLayout"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulMultiCoreReuseMultiCast1DProgramConfig"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulInputs"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulMultiCoreReuseMultiCastBatchedDRAMShardedProgramConfig"
+ - ... skipped remainder
+nanobind: leaked 220 functions!
+ - leaked function "tensor_topology"
+ - leaked function "ranges"
+ - leaked function ""
+ - leaked function "pad"
+ - leaked function "to_json"
+ - leaked function ""
+ - leaked function ""
+ - leaked function "cpu"
+ - leaked function ""
+ - leaked function "__init__"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html

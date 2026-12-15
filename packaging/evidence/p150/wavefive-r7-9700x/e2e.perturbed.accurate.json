@@ -1,0 +1,92 @@
+{
+ "profile": "accurate",
+ "traced": false,
+ "perturb": 0.05,
+ "dispatch": "worker",
+ "hardware": "p150a",
+ "tt_metal": "18b718f8",
+ "date": "2026-12-11T16:41:59+0900",
+ "reference": "upstream GR00T-H fp32 CPU goldens, same noise",
+ "gate": {
+  "split": "gate",
+  "observations": {
+   "gate_000560_00147": {
+    "actions_used_pcc": 0.9985929997555436,
+    "actions_used_nrmse": 0.053614346015515575,
+    "actions_all_pcc": 0.9996333151669244,
+    "psm1_pos_mm_max": 3.2100203402455287,
+    "psm1_rot_deg_max": 2.2005903945958667,
+    "psm1_gripper_abs_max": 0.036412402987480164,
+    "psm2_gripper_abs_max": 0.025532305240631104
+   },
+   "gate_000561_00213": {
+    "actions_used_pcc": 0.9987008161743003,
+    "actions_used_nrmse": 0.05367128487569339,
+    "actions_all_pcc": 0.9997318115274424,
+    "psm1_pos_mm_max": 1.6571273552929964,
+    "psm1_rot_deg_max": 1.6301205913713686,
+    "psm1_gripper_abs_max": 0.04518798738718033,
+    "psm2_gripper_abs_max": 0.030981697142124176
+   },
+   "gate_000562_00130": {
+    "actions_used_pcc": 0.9983769010238139,
+    "actions_used_nrmse": 0.05783612374946095,
+    "actions_all_pcc": 0.9996562041854951,
+    "psm1_pos_mm_max": 2.6165624138575407,
+    "psm1_rot_deg_max": 2.762714693834484,
+    "psm1_gripper_abs_max": 0.07968258857727051,
+    "psm2_gripper_abs_max": 0.020639806985855103
+   }
+  },
+  "worst": {
+   "actions_used_pcc": 0.9983769010238139,
+   "actions_used_nrmse": 0.05783612374946095,
+   "actions_all_pcc": 0.9996333151669244,
+   "psm1_pos_mm_max": 3.2100203402455287,
+   "psm1_rot_deg_max": 2.762714693834484,
+   "psm1_gripper_abs_max": 0.07968258857727051,
+   "psm2_gripper_abs_max": 0.030981697142124176
+  }
+ },
+ "heldout": {
+  "split": "heldout",
+  "observations": {
+   "heldout_000563_00159": {
+    "actions_used_pcc": 0.9994366794105967,
+    "actions_used_nrmse": 0.03587271671440034,
+    "actions_all_pcc": 0.999740171442752,
+    "psm1_pos_mm_max": 2.07007721049147,
+    "psm1_rot_deg_max": 1.7144716952093084,
+    "psm1_gripper_abs_max": 0.028104931116104126,
+    "psm2_gripper_abs_max": 0.017755985260009766
+   },
+   "heldout_000564_00278": {
+    "actions_used_pcc": 0.9989525491272752,
+    "actions_used_nrmse": 0.048836519163515106,
+    "actions_all_pcc": 0.9996974474008326,
+    "psm1_pos_mm_max": 1.9838242015690226,
+    "psm1_rot_deg_max": 6.420720799087761,
+    "psm1_gripper_abs_max": 0.05299055576324463,
+    "psm2_gripper_abs_max": 0.023357123136520386
+   },
+   "heldout_000565_00149": {
+    "actions_used_pcc": 0.9990364256275661,
+    "actions_used_nrmse": 0.04741540739429838,
+    "actions_all_pcc": 0.9997494181323666,
+    "psm1_pos_mm_max": 2.5875043985953097,
+    "psm1_rot_deg_max": 2.0902440898538353,
+    "psm1_gripper_abs_max": 0.05230320990085602,
+    "psm2_gripper_abs_max": 0.02567574381828308
+   }
+  },
+  "worst": {
+   "actions_used_pcc": 0.9989525491272752,
+   "actions_used_nrmse": 0.048836519163515106,
+   "actions_all_pcc": 0.9996974474008326,
+   "psm1_pos_mm_max": 2.5875043985953097,
+   "psm1_rot_deg_max": 6.420720799087761,
+   "psm1_gripper_abs_max": 0.05299055576324463,
+   "psm2_gripper_abs_max": 0.02567574381828308
+  }
+ }
+}

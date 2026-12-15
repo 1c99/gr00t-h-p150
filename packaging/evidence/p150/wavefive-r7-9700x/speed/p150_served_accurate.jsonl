@@ -1,0 +1,1 @@
+{"stage": "served", "profile": "accurate", "n": 50, "p50_ms": 102.32, "p90_ms": 103.21, "min_ms": 101.95, "server_p50_ms": {"request": 22.83, "lock_wait": 0.0, "model_call": 73.54, "model_call.preprocess": 2.36, "model_call.model": 70.29, "model_call.decode": 0.85, "total": 96.41}, "date": "2026-12-11", "hardware": "p150a", "tt_metal": "18b718f8"}
