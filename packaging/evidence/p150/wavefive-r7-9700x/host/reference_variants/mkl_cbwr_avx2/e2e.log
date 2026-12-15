@@ -1,0 +1,63 @@
+..........s...                                                           [100%]
+=============================== warnings summary ===============================
+code/tt_gr00t_h/tests/test_e2e_device.py::test_split_meets_frozen_gates[accurate-gate]
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+code/tt_gr00t_h/tests/test_e2e_device.py::test_split_meets_frozen_gates[accurate-gate]
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_________________ test_split_meets_frozen_gates[accurate-gate] _________________
+----------------------------- Captured stderr call -----------------------------
+2026-12-11 19:53:02.250 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 1536, 1024) on 11x10 core grid; using default 8x8x8
+2026-12-11 19:53:02.256 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 1024, 3072) on 11x10 core grid; using default 8x8x8
+2026-12-11 19:53:02.265 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 1024, 1024) on 11x10 core grid; using default 8x8x8
+2026-12-11 19:53:02.267 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 1024, 4096) on 11x10 core grid; using default 8x8x8
+2026-12-11 19:53:02.271 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 4096, 1024) on 11x10 core grid; using default 8x8x8
+=========================== short test summary info ============================
+PASSED code/tt_gr00t_h/tests/test_e2e_device.py::test_split_meets_frozen_gates[accurate-gate]
+PASSED code/tt_gr00t_h/tests/test_e2e_device.py::test_split_meets_frozen_gates[accurate-heldout]
+PASSED code/tt_gr00t_h/tests/test_e2e_device.py::test_negative_controls_miss_a_gate[accurate]
+PASSED code/tt_gr00t_h/tests/test_e2e_device.py::test_weight_noise_control_misses_every_gate[accurate]
+PASSED code/tt_gr00t_h/tests/test_e2e_device.py::test_unaligned_prompt_meets_gate_split_gates[accurate]
+PASSED code/tt_gr00t_h/tests/test_e2e_device.py::test_traced_equals_eager_across_layout_switches[accurate]
+PASSED code/tt_gr00t_h/tests/test_e2e_device.py::test_traced_equals_eager[accurate]
+PASSED code/tt_gr00t_h/tests/test_e2e_device.py::test_split_meets_frozen_gates[fast-gate]
+PASSED code/tt_gr00t_h/tests/test_e2e_device.py::test_split_meets_frozen_gates[fast-heldout]
+PASSED code/tt_gr00t_h/tests/test_e2e_device.py::test_negative_controls_miss_a_gate[fast]
+PASSED code/tt_gr00t_h/tests/test_e2e_device.py::test_unaligned_prompt_meets_gate_split_gates[fast]
+PASSED code/tt_gr00t_h/tests/test_e2e_device.py::test_traced_equals_eager_across_layout_switches[fast]
+PASSED code/tt_gr00t_h/tests/test_e2e_device.py::test_traced_equals_eager[fast]
+SKIPPED [1] code/tt_gr00t_h/tests/test_e2e_device.py:81: one weight-noise control, in the accurate profile
+13 passed, 1 skipped, 2 warnings in 60.12s (0:01:00)
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+nanobind: leaked 2 instances!
+ - leaked instance 0x77261b5ac088 of type "ttnn._ttnn.tensor.MemoryConfig"
+ - leaked instance 0x7726070c39a8 of type "ttnn._ttnn.tensor.CoreRangeSet"
+nanobind: leaked 17 types!
+ - leaked type "UnaryOpType"
+ - leaked type "Layout"
+ - leaked type "ttnn._ttnn.tensor.CoreRangeSet"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulMultiCoreReuseProgramConfig"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulProgramConfig"
+ - leaked type "ttnn._ttnn.tensor.Tensor"
+ - leaked type "TensorMemoryLayout"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulMultiCoreReuseMultiCast1DProgramConfig"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulInputs"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulMultiCoreReuseMultiCastBatchedDRAMShardedProgramConfig"
+ - ... skipped remainder
+nanobind: leaked 220 functions!
+ - leaked function ""
+ - leaked function ""
+ - leaked function ""
+ - leaked function ""
+ - leaked function ""
+ - leaked function ""
+ - leaked function ""
+ - leaked function "__init__"
+ - leaked function ""
+ - leaked function "experimental_set_per_core_allocation"
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html

@@ -1,0 +1,38 @@
+gr00t-h-p150
+Copyright 2026 1c99
+
+The port and serving code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+It is unofficial and is not affiliated with or endorsed by Tenstorrent, NVIDIA, Alibaba Cloud (Qwen), UC Berkeley or
+Hugging Face.
+
+Research use only. Not a medical device. Not for diagnosis or treatment. Not for controlling a robot on a patient.
+
+Model weights (not included in this repository)
+  nvidia/GR00T-H-N1.7, commit 04938f866d67568a28a7ea429216b325768ba834
+  https://huggingface.co/nvidia/GR00T-H-N1.7
+  NVIDIA Open Model License
+  (https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
+  Downloaded from that repository at run time and not redistributed here.
+
+  Qwen/Qwen3-VL-2B-Instruct, commit 89644892e4d85e24eaac8bacfd4f463576704203 (configuration, tokenizer and
+  image-processor files only), https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct, Apache-2.0.
+  Downloaded at run time and not redistributed here.
+
+Third-party code used or followed
+  tt-metal / TTNN v0.81.0-rc1 (18b718f8cc9c9f15ecec754e28489d1dc915dd81), Tenstorrent, Apache-2.0, unmodified;
+  the backbone runs its models/tt_dit Qwen3-VL modules.
+  NVIDIA GR00T-H (github.com/NVIDIA-Medtech/GR00T-H, commit d8369db7c85ae0ae9f2cbd08b5ec2ca52d69af55), Apache-2.0:
+  the host preprocessing, the action decoder and the fp32 action-head reference are written from it and
+  attributed per file.
+  Hugging Face diffusers (Timesteps, TimestepEmbedding, Attention, FeedForward), Apache-2.0, followed by the
+  action-head reference.
+  Hugging Face transformers, Apache-2.0, a dependency.
+
+Data
+  code/tt_gr00t_h/samples/ucb_565_00060.png and its state are frame 60 of test episode 565 of the
+  "DVRK Surgical Debridement Dataset" (Kush Hari, Ziyang Chen, Ria Jain, Preethi Satish, Sareena Mann,
+  Ken Goldberg; UC Berkeley, 2025), part of nvidia/PhysicalAI-Robotics-Open-H-Embodiment
+  (revision e29dda7cabf2a2626634c7822db27695553ae523), CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). The frame is unchanged; the state is read from the episode's
+  parquet file. Details: code/tt_gr00t_h/samples/README.md. The repository holds no patient data beyond this
+  public dataset frame of a robot on a tabletop phantom task.

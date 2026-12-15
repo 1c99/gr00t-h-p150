@@ -1,0 +1,40 @@
+2026-12-11 19:54:17.631 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 1536, 1024) on 11x10 core grid; using default 8x8x8
+2026-12-11 19:54:17.638 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 1024, 3072) on 11x10 core grid; using default 8x8x8
+2026-12-11 19:54:17.646 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 1024, 1024) on 11x10 core grid; using default 8x8x8
+2026-12-11 19:54:17.648 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 1024, 4096) on 11x10 core grid; using default 8x8x8
+2026-12-11 19:54:17.652 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 4096, 1024) on 11x10 core grid; using default 8x8x8
+gate_000560_00147 {"vision.embeds": [0.999847, 0.01822], "vision.deepstack0": [0.99997, 0.00785], "vision.deepstack1": [0.999888, 0.01495], "vision.deepstack2": [0.999871, 0.01617], "backbone": [0.999976, 0.00924], "vlln": [0.999997, 0.0026], "step0.sa_embs": [0.999996, 0.00287], "step0.out": [0.999953, 0.01071], "step1.sa_embs": [0.999995, 0.00338], "step1.out": [0.999956, 0.01016], "step2.sa_embs": [0.999991, 0.00453], "step2.out": [0.999952, 0.00995], "step3.sa_embs": [0.999987, 0.00511], "step3.out": [0.99991, 0.01344], "step0.block00": [0.999993, 0.00375], "step0.block15": [0.999976, 0.00777], "step0.block31": [0.99997, 0.0127], "actions": [0.999997, 0.00231], "actions_used": [0.999985, 0.00589]} {"psm1_pose": {"pos_mm_max": 0.24392745233161994, "rot_deg_max": 0.8135835658185699}, "psm1_gripper": {"abs_max": 0.005900867283344269}, "psm2_pose": {"pos_mm_max": 12.055670194296042, "rot_deg_max": 0.6189965771363309}, "psm2_gripper": {"abs_max": 0.01238146424293518}}
+gate_000561_00213 {"vision.embeds": [0.99984, 0.01913], "vision.deepstack0": [0.999971, 0.00761], "vision.deepstack1": [0.999805, 0.01977], "vision.deepstack2": [0.999836, 0.01809], "backbone": [0.999976, 0.00924], "vlln": [0.999997, 0.0026], "step0.sa_embs": [0.999996, 0.00281], "step0.out": [0.999952, 0.01078], "step1.sa_embs": [0.999995, 0.00334], "step1.out": [0.999955, 0.01008], "step2.sa_embs": [0.999992, 0.00427], "step2.out": [0.999954, 0.00965], "step3.sa_embs": [0.999988, 0.00503], "step3.out": [0.999921, 0.0127], "step0.block00": [0.999993, 0.0037], "step0.block15": [0.99998, 0.0074], "step0.block31": [0.999971, 0.01363], "actions": [0.999998, 0.00201], "actions_used": [0.999973, 0.00765]} {"psm1_pose": {"pos_mm_max": 0.3204839520697269, "rot_deg_max": 0.43132256290782345}, "psm1_gripper": {"abs_max": 0.003030911087989807}, "psm2_pose": {"pos_mm_max": 8.614009162223805, "rot_deg_max": 0.5760025705547394}, "psm2_gripper": {"abs_max": 0.0081767737865448}}
+gate_000562_00130 {"vision.embeds": [0.999891, 0.01538], "vision.deepstack0": [0.999971, 0.00766], "vision.deepstack1": [0.99985, 0.01733], "vision.deepstack2": [0.999869, 0.01618], "backbone": [0.999976, 0.00925], "vlln": [0.999997, 0.00258], "step0.sa_embs": [0.999996, 0.00281], "step0.out": [0.999954, 0.01052], "step1.sa_embs": [0.999994, 0.00344], "step1.out": [0.999954, 0.01035], "step2.sa_embs": [0.999992, 0.00441], "step2.out": [0.999954, 0.00975], "step3.sa_embs": [0.999988, 0.00496], "step3.out": [0.999915, 0.01322], "step0.block00": [0.999992, 0.00392], "step0.block15": [0.999986, 0.00687], "step0.block31": [0.999976, 0.01244], "actions": [0.999998, 0.00201], "actions_used": [0.999986, 0.00546]} {"psm1_pose": {"pos_mm_max": 0.2053513678295554, "rot_deg_max": 0.6219991154090816}, "psm1_gripper": {"abs_max": 0.005374312400817871}, "psm2_pose": {"pos_mm_max": 9.733826662980233, "rot_deg_max": 0.5644025642501493}, "psm2_gripper": {"abs_max": 0.006426796317100525}}
+heldout_000563_00159 {"vision.embeds": [0.999817, 0.0205], "vision.deepstack0": [0.999967, 0.00818], "vision.deepstack1": [0.999849, 0.01736], "vision.deepstack2": [0.999815, 0.01928], "backbone": [0.999975, 0.00933], "vlln": [0.999997, 0.0026], "step0.sa_embs": [0.999996, 0.00286], "step0.out": [0.999956, 0.00989], "step1.sa_embs": [0.999995, 0.00326], "step1.out": [0.999959, 0.00946], "step2.sa_embs": [0.999992, 0.00422], "step2.out": [0.999955, 0.00966], "step3.sa_embs": [0.999988, 0.00504], "step3.out": [0.999924, 0.01248], "step0.block00": [0.999993, 0.00377], "step0.block15": [0.999974, 0.00825], "step0.block31": [0.999971, 0.01271], "actions": [0.999998, 0.00201], "actions_used": [0.999982, 0.0062]} {"psm1_pose": {"pos_mm_max": 0.4112397800565427, "rot_deg_max": 0.6954780309341628}, "psm1_gripper": {"abs_max": 0.003612995147705078}, "psm2_pose": {"pos_mm_max": 10.211608732942418, "rot_deg_max": 0.5344082946738302}, "psm2_gripper": {"abs_max": 0.0048875510692596436}}
+heldout_000564_00278 {"vision.embeds": [0.999842, 0.01943], "vision.deepstack0": [0.999971, 0.00762], "vision.deepstack1": [0.999908, 0.01357], "vision.deepstack2": [0.99988, 0.01586], "backbone": [0.999976, 0.00918], "vlln": [0.999997, 0.00262], "step0.sa_embs": [0.999996, 0.00286], "step0.out": [0.999953, 0.01039], "step1.sa_embs": [0.999995, 0.00344], "step1.out": [0.999949, 0.0104], "step2.sa_embs": [0.999992, 0.00445], "step2.out": [0.999956, 0.00945], "step3.sa_embs": [0.999988, 0.00523], "step3.out": [0.999927, 0.01276], "step0.block00": [0.999993, 0.0039], "step0.block15": [0.999987, 0.00774], "step0.block31": [0.999971, 0.01394], "actions": [0.999998, 0.0018], "actions_used": [0.999988, 0.00522]} {"psm1_pose": {"pos_mm_max": 0.30745800795081485, "rot_deg_max": 0.5565469072522398}, "psm1_gripper": {"abs_max": 0.004006147384643555}, "psm2_pose": {"pos_mm_max": 10.6724692151365, "rot_deg_max": 0.6736304790249968}, "psm2_gripper": {"abs_max": 0.006484508514404297}}
+heldout_000565_00149 {"vision.embeds": [0.999827, 0.01974], "vision.deepstack0": [0.999971, 0.00768], "vision.deepstack1": [0.999902, 0.01398], "vision.deepstack2": [0.999836, 0.01814], "backbone": [0.999977, 0.00919], "vlln": [0.999997, 0.00261], "step0.sa_embs": [0.999996, 0.00284], "step0.out": [0.999956, 0.01044], "step1.sa_embs": [0.999995, 0.00335], "step1.out": [0.999952, 0.01078], "step2.sa_embs": [0.999991, 0.00451], "step2.out": [0.999954, 0.00968], "step3.sa_embs": [0.999987, 0.00516], "step3.out": [0.999924, 0.01258], "step0.block00": [0.999993, 0.00389], "step0.block15": [0.999985, 0.00698], "step0.block31": [0.999972, 0.01359], "actions": [0.999998, 0.00194], "actions_used": [0.999981, 0.00642]} {"psm1_pose": {"pos_mm_max": 0.1963958535600722, "rot_deg_max": 0.7056567025101966}, "psm1_gripper": {"abs_max": 0.003975823521614075}, "psm2_pose": {"pos_mm_max": 12.388389178770614, "rot_deg_max": 0.5047702362108066}, "psm2_gripper": {"abs_max": 0.007299929857254028}}
+nanobind: leaked 2 instances!
+ - leaked instance 0x74617e627108 of type "ttnn._ttnn.tensor.CoreRangeSet"
+ - leaked instance 0x74618c477588 of type "ttnn._ttnn.tensor.MemoryConfig"
+nanobind: leaked 17 types!
+ - leaked type "UnaryOpType"
+ - leaked type "Layout"
+ - leaked type "ttnn._ttnn.tensor.CoreRangeSet"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulMultiCoreReuseProgramConfig"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulProgramConfig"
+ - leaked type "ttnn._ttnn.tensor.Tensor"
+ - leaked type "TensorMemoryLayout"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulMultiCoreReuseMultiCast1DProgramConfig"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulInputs"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulMultiCoreReuseMultiCastBatchedDRAMShardedProgramConfig"
+ - ... skipped remainder
+nanobind: leaked 220 functions!
+ - leaked function "buffer_page_size"
+ - leaked function ""
+ - leaked function "reshape"
+ - leaked function ""
+ - leaked function "__init__"
+ - leaked function "update_tensor_topology"
+ - leaked function ""
+ - leaked function ""
+ - leaked function ""
+ - leaked function ""
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html

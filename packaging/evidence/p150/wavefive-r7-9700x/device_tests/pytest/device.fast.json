@@ -1,0 +1,7 @@
+{
+ "compute_grid": [
+  11,
+  10
+ ],
+ "dispatch": "worker"
+}

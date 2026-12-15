@@ -1,0 +1,73 @@
+{
+ "split": "heldout",
+ "observations": {
+  "heldout_000563_00159": {
+   "actions_used_pcc": 0.9998953114930007,
+   "actions_used_nrmse": 0.0165729146745678,
+   "actions_all_pcc": 0.9999847805172054,
+   "psm1_pos_mm_max": 0.960052790077258,
+   "psm1_rot_deg_max": 1.1979784891729044,
+   "psm1_gripper_abs_max": 0.007922381162643433,
+   "psm2_gripper_abs_max": 0.01102912425994873
+  },
+  "heldout_000564_00278": {
+   "actions_used_pcc": 0.9997625691019906,
+   "actions_used_nrmse": 0.027254146672641463,
+   "actions_all_pcc": 0.9999639930854557,
+   "psm1_pos_mm_max": 1.6959795499900001,
+   "psm1_rot_deg_max": 0.927767006647199,
+   "psm1_gripper_abs_max": 0.021854519844055176,
+   "psm2_gripper_abs_max": 0.007383018732070923
+  },
+  "heldout_000565_00149": {
+   "actions_used_pcc": 0.9998028592418243,
+   "actions_used_nrmse": 0.021768565436564802,
+   "actions_all_pcc": 0.9999813456021714,
+   "psm1_pos_mm_max": 1.1444423702815902,
+   "psm1_rot_deg_max": 0.648775664257405,
+   "psm1_gripper_abs_max": 0.01171863079071045,
+   "psm2_gripper_abs_max": 0.007654845714569092
+  }
+ },
+ "worst": {
+  "actions_used_pcc": 0.9997625691019906,
+  "actions_used_nrmse": 0.027254146672641463,
+  "actions_all_pcc": 0.9999639930854557,
+  "psm1_pos_mm_max": 1.6959795499900001,
+  "psm1_rot_deg_max": 1.1979784891729044,
+  "psm1_gripper_abs_max": 0.021854519844055176,
+  "psm2_gripper_abs_max": 0.01102912425994873
+ },
+ "verdict": {
+  "actions_used_pcc": {
+   "value": 0.9997625691019906,
+   "threshold": 0.9996925304465001,
+   "ok": true
+  },
+  "actions_used_nrmse": {
+   "value": 0.027254146672641463,
+   "threshold": 0.030793915715166348,
+   "ok": true
+  },
+  "psm1_pos_mm_max": {
+   "value": 1.6959795499900001,
+   "threshold": 1.7691238232205162,
+   "ok": true
+  },
+  "psm1_rot_deg_max": {
+   "value": 1.1979784891729044,
+   "threshold": 1.6933884527055787,
+   "ok": true
+  },
+  "psm1_gripper_abs_max": {
+   "value": 0.021854519844055176,
+   "threshold": 0.03116557002067566,
+   "ok": true
+  },
+  "psm2_gripper_abs_max": {
+   "value": 0.01102912425994873,
+   "threshold": 0.016257494688034058,
+   "ok": true
+  }
+ }
+}

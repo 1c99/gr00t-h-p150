@@ -1,0 +1,20 @@
+{
+ "wrong_noise": {
+  "actions_used_pcc": 0.9674297711226211,
+  "actions_used_nrmse": 0.2597017951301093,
+  "actions_all_pcc": 0.1625348434943872,
+  "psm1_pos_mm_max": 5.9454353631040755,
+  "psm1_rot_deg_max": 24.864648649306815,
+  "psm1_gripper_abs_max": 0.19594401121139526,
+  "psm2_gripper_abs_max": 0.1945265829563141
+ },
+ "wrong_image": {
+  "actions_used_pcc": 0.7815944891963491,
+  "actions_used_nrmse": 0.633391055846737,
+  "actions_all_pcc": 0.9813148646113046,
+  "psm1_pos_mm_max": 42.57098041363508,
+  "psm1_rot_deg_max": 12.704926582305347,
+  "psm1_gripper_abs_max": 0.13355901837348938,
+  "psm2_gripper_abs_max": 0.08464691042900085
+ }
+}

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tt-gr00t-h"
+version = "0.1.0"
+description = "GR00T-H-N1.7 (NVIDIA, surgical vision-language-action policy) on a Tenstorrent Blackhole p150, with an fp32 CPU reference"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = ["torch>=2.4", "torchvision", "transformers>=5.12,<6", "numpy>=1.24.4,<2", "scipy", "safetensors",
+                "huggingface_hub", "pillow"]
+
+[project.optional-dependencies]
+server = ["fastapi", "uvicorn", "pydantic>=2"]
+test = ["pytest", "httpx"]
+data = ["pandas", "av"]
+
+[tool.setuptools.packages.find]
+where = ["code"]
+include = ["tt_gr00t_h*"]
+
+[tool.setuptools.package-data]
+tt_gr00t_h = ["samples/*", "tests/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["code/tt_gr00t_h/tests"]
+markers = ["device: needs ttnn and a Tenstorrent device"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["packaging/evidence"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+# Single-letter names and assigned lambdas are kept in the numeric code; they read like the reference math.
+ignore = ["E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# Device tests import ttnn-backed modules after pytest.importorskip; quickstarts parse arguments before heavy imports.
+"**/tests/*.py" = ["E402"]
+"examples/*.py" = ["E402"]
+"**/__init__.py" = ["F401"]

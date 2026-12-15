@@ -1,0 +1,40 @@
+2026-12-11 19:42:41.826 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 1536, 1024) on 11x10 core grid; using default 8x8x8
+2026-12-11 19:42:41.835 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 1024, 3072) on 11x10 core grid; using default 8x8x8
+2026-12-11 19:42:41.843 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 1024, 1024) on 11x10 core grid; using default 8x8x8
+2026-12-11 19:42:41.846 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 1024, 4096) on 11x10 core grid; using default 8x8x8
+2026-12-11 19:42:41.849 | WARNING  | models.tt_dit.utils.matmul:log_warning:50 - No known best blocking for (M, K, N) = (352, 4096, 1024) on 11x10 core grid; using default 8x8x8
+gate_000560_00147 {"backbone": [0.999704, 0.02907], "vlln": [0.996538, 0.08336], "actions": [0.999986, 0.00543], "actions_used": [0.999923, 0.0131]} {"psm1_pose": {"pos_mm_max": 1.1075133951533551, "rot_deg_max": 0.7100805376332486}, "psm1_gripper": {"abs_max": 0.009354516863822937}, "psm2_pose": {"pos_mm_max": 13.778645651873472, "rot_deg_max": 0.9675494440390351}, "psm2_gripper": {"abs_max": 0.007035017013549805}}
+gate_000561_00213 {"backbone": [0.999958, 0.0181], "vlln": [0.998312, 0.05812], "actions": [0.999986, 0.00539], "actions_used": [0.9998, 0.02022]} {"psm1_pose": {"pos_mm_max": 0.8207066381088366, "rot_deg_max": 0.6875364754369723}, "psm1_gripper": {"abs_max": 0.0059351325035095215}, "psm2_pose": {"pos_mm_max": 10.468656703704239, "rot_deg_max": 0.7894036994285286}, "psm2_gripper": {"abs_max": 0.009180933237075806}}
+gate_000562_00130 {"backbone": [0.999731, 0.02839], "vlln": [0.997415, 0.07208], "actions": [0.99998, 0.00641], "actions_used": [0.999863, 0.0179]} {"psm1_pose": {"pos_mm_max": 0.5837546220476947, "rot_deg_max": 1.1170405531014498}, "psm1_gripper": {"abs_max": 0.02621113508939743}, "psm2_pose": {"pos_mm_max": 13.624525906663951, "rot_deg_max": 0.7982334385129226}, "psm2_gripper": {"abs_max": 0.010838329792022705}}
+heldout_000563_00159 {"backbone": [0.999943, 0.01907], "vlln": [0.997865, 0.06548], "actions": [0.999985, 0.00559], "actions_used": [0.999895, 0.01657]} {"psm1_pose": {"pos_mm_max": 0.9600601861560164, "rot_deg_max": 1.1979497003980648}, "psm1_gripper": {"abs_max": 0.007922321557998657}, "psm2_pose": {"pos_mm_max": 13.503688725346754, "rot_deg_max": 0.6204783613406927}, "psm2_gripper": {"abs_max": 0.01102900505065918}}
+heldout_000564_00278 {"backbone": [0.999946, 0.01894], "vlln": [0.998894, 0.04703], "actions": [0.999964, 0.00863], "actions_used": [0.999763, 0.02725]} {"psm1_pose": {"pos_mm_max": 1.6959795499900001, "rot_deg_max": 0.9277609984645631}, "psm1_gripper": {"abs_max": 0.02185434103012085}, "psm2_pose": {"pos_mm_max": 12.156642383579708, "rot_deg_max": 0.645540465054166}, "psm2_gripper": {"abs_max": 0.007382869720458984}}
+heldout_000565_00149 {"backbone": [0.999974, 0.01732], "vlln": [0.998395, 0.05667], "actions": [0.999981, 0.00617], "actions_used": [0.999803, 0.02177]} {"psm1_pose": {"pos_mm_max": 1.144418341148606, "rot_deg_max": 0.6487577457947705}, "psm1_gripper": {"abs_max": 0.011718571186065674}, "psm2_pose": {"pos_mm_max": 9.93824069241955, "rot_deg_max": 0.5673531022422869}, "psm2_gripper": {"abs_max": 0.007654726505279541}}
+nanobind: leaked 2 instances!
+ - leaked instance 0x770421c6b588 of type "ttnn._ttnn.tensor.MemoryConfig"
+ - leaked instance 0x77040f00b198 of type "ttnn._ttnn.tensor.CoreRangeSet"
+nanobind: leaked 17 types!
+ - leaked type "UnaryOpType"
+ - leaked type "Layout"
+ - leaked type "ttnn._ttnn.tensor.CoreRangeSet"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulMultiCoreReuseProgramConfig"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulProgramConfig"
+ - leaked type "ttnn._ttnn.tensor.Tensor"
+ - leaked type "TensorMemoryLayout"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulMultiCoreReuseMultiCast1DProgramConfig"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulInputs"
+ - leaked type "ttnn._ttnn.operations.matmul.MatmulMultiCoreReuseMultiCastBatchedDRAMShardedProgramConfig"
+ - ... skipped remainder
+nanobind: leaked 220 functions!
+ - leaked function ""
+ - leaked function ""
+ - leaked function ""
+ - leaked function "__init__"
+ - leaked function ""
+ - leaked function "to_json"
+ - leaked function "update_tensor_topology"
+ - leaked function "to_json"
+ - leaked function "to_json"
+ - leaked function ""
+ - ... skipped remainder
+nanobind: this is likely caused by a reference counting issue in the binding code.
+See https://nanobind.readthedocs.io/en/latest/refleaks.html

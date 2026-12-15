@@ -1,0 +1,90 @@
+{
+ "observations": {
+  "gate_000560_00147:pick up the needle": {
+   "tokens": 95,
+   "actions_used_pcc": 0.9999593950169614,
+   "actions_used_nrmse": 0.009466528778480317,
+   "actions_all_pcc": 0.9999950648551205,
+   "psm1_pos_mm_max": 0.4491908900322627,
+   "psm1_rot_deg_max": 0.846977831785214,
+   "psm1_gripper_abs_max": 0.007675200700759888,
+   "psm2_gripper_abs_max": 0.010701507329940796
+  },
+  "gate_000560_00147:perform the suturing task carefully on the tissue": {
+   "tokens": 100,
+   "actions_used_pcc": 0.9999497330155349,
+   "actions_used_nrmse": 0.010889729480121077,
+   "actions_all_pcc": 0.9999937496343695,
+   "psm1_pos_mm_max": 0.36045105309623526,
+   "psm1_rot_deg_max": 0.8935349292827137,
+   "psm1_gripper_abs_max": 0.013677552342414856,
+   "psm2_gripper_abs_max": 0.007736682891845703
+  }
+ },
+ "verdict": {
+  "gate_000560_00147:pick up the needle": {
+   "actions_used_pcc": {
+    "value": 0.9999593950169614,
+    "threshold": 0.9996925304465001,
+    "ok": true
+   },
+   "actions_used_nrmse": {
+    "value": 0.009466528778480317,
+    "threshold": 0.030793915715166348,
+    "ok": true
+   },
+   "psm1_pos_mm_max": {
+    "value": 0.4491908900322627,
+    "threshold": 1.7691238232205162,
+    "ok": true
+   },
+   "psm1_rot_deg_max": {
+    "value": 0.846977831785214,
+    "threshold": 1.6933884527055787,
+    "ok": true
+   },
+   "psm1_gripper_abs_max": {
+    "value": 0.007675200700759888,
+    "threshold": 0.039316948503255844,
+    "ok": true
+   },
+   "psm2_gripper_abs_max": {
+    "value": 0.010701507329940796,
+    "threshold": 0.016257494688034058,
+    "ok": true
+   }
+  },
+  "gate_000560_00147:perform the suturing task carefully on the tissue": {
+   "actions_used_pcc": {
+    "value": 0.9999497330155349,
+    "threshold": 0.9996925304465001,
+    "ok": true
+   },
+   "actions_used_nrmse": {
+    "value": 0.010889729480121077,
+    "threshold": 0.030793915715166348,
+    "ok": true
+   },
+   "psm1_pos_mm_max": {
+    "value": 0.36045105309623526,
+    "threshold": 1.7691238232205162,
+    "ok": true
+   },
+   "psm1_rot_deg_max": {
+    "value": 0.8935349292827137,
+    "threshold": 1.6933884527055787,
+    "ok": true
+   },
+   "psm1_gripper_abs_max": {
+    "value": 0.013677552342414856,
+    "threshold": 0.039316948503255844,
+    "ok": true
+   },
+   "psm2_gripper_abs_max": {
+    "value": 0.007736682891845703,
+    "threshold": 0.016257494688034058,
+    "ok": true
+   }
+  }
+ }
+}
