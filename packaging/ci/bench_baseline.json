@@ -1,0 +1,55 @@
+{
+ "schema": "tt-med-bench-baseline/1",
+ "port": "gr00t-h-p150",
+ "host": "wavefive-r7-9700x",
+ "threshold": 0.15,
+ "source": "committed p150a evidence; AICLK was not recorded in those runs",
+ "metrics": {
+  "fast/trace_replay_p50": {
+   "value": 65.54,
+   "unit": "ms",
+   "better": "lower",
+   "n": 50,
+   "evidence": "packaging/evidence/p150/wavefive-r7-9700x/speed/p150_fast.jsonl",
+   "path": [
+    {
+     "stage": "device_replay"
+    },
+    "p50_ms"
+   ],
+   "aiclk_mhz": null,
+   "aa_noise": {
+    "spread": 0.0003,
+    "values": [
+     65.54,
+     65.56
+    ],
+    "recorded": "2026-12-15",
+    "aiclk_mhz_max": 1350
+   }
+  },
+  "accurate/trace_replay_p50": {
+   "value": 68.76,
+   "unit": "ms",
+   "better": "lower",
+   "n": 50,
+   "evidence": "packaging/evidence/p150/wavefive-r7-9700x/speed/p150_accurate.jsonl",
+   "path": [
+    {
+     "stage": "device_replay"
+    },
+    "p50_ms"
+   ],
+   "aiclk_mhz": null,
+   "aa_noise": {
+    "spread": 0.0003,
+    "values": [
+     68.77,
+     68.75
+    ],
+    "recorded": "2026-12-15",
+    "aiclk_mhz_max": 1350
+   }
+  }
+ }
+}

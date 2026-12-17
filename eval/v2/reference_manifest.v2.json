@@ -1,0 +1,124 @@
+{
+ "schema": "tt-med/reference-manifest/v2",
+ "port": "gr00t-h-p150",
+ "port_commit": "9d6a82e9c552f168c25ec98709fad9825f790549",
+ "host": {
+  "label": "wavefive-r7-9700x",
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "os": "Linux 7.0.0-44-generic",
+  "python": "3.10.19",
+  "torch": "2.7.1+cpu",
+  "numpy": "1.26.4",
+  "aten_cpu_capability": "AVX2",
+  "torch_threads": 8,
+  "interop_threads": 16,
+  "mkl": true,
+  "mkldnn": true,
+  "env": {
+   "ATEN_CPU_CAPABILITY": "avx2",
+   "MKL_CBWR": "AVX2,STRICT",
+   "ONEDNN_MAX_CPU_ISA": "AVX2",
+   "OMP_NUM_THREADS": "8",
+   "MKL_NUM_THREADS": "8"
+  },
+  "deviations": [],
+  "torch_reason": "NVIDIA's GR00T-H code pins torch 2.7.1 (with transformers 4.57.3 and diffusers 0.35.1); the references run it in that environment, everything else in the canonical one"
+ },
+ "entries": [
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "gate",
+   "status": "ok",
+   "path": "eval/cache/v2/gate.fp32.safetensors",
+   "sha256": "e57c32a5ce11ca425a066e2533ce8582b7278831aa7a61b36df7f26811694427",
+   "bytes": 90040,
+   "tensor_sha256": "5cb51a07f8a7e24f03d5608f9a9ba441c9daf84da73609bdae86d00e832c26bd",
+   "computed_at_commit": "9d6a82e9c552f168c25ec98709fad9825f790549"
+  },
+  {
+   "role": "fp32",
+   "sample": "all",
+   "split": "heldout",
+   "status": "ok",
+   "path": "eval/cache/v2/heldout.fp32.safetensors",
+   "sha256": "034b7f50b4ae12e5f00b5a9650ed94e9ddf72ea631f8511f6ba2a6f13974bd76",
+   "bytes": 90040,
+   "tensor_sha256": "2e0449acec98c23bd4582acdb7d7cd96d249085ad704362117dbbf68680e4eaa",
+   "computed_at_commit": "9d6a82e9c552f168c25ec98709fad9825f790549"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "gate",
+   "status": "ok",
+   "path": "eval/cache/v2/gate.bf16.safetensors",
+   "sha256": "38e3d66499f057daea664ba4765f809564d09a0813f491b442a229cf649e1943",
+   "bytes": 90040,
+   "tensor_sha256": "18cc2ec595987942ac8953bbec8ab6385cc64e76d891e1bf60e9f6a192875e07",
+   "computed_at_commit": "9d6a82e9c552f168c25ec98709fad9825f790549"
+  },
+  {
+   "role": "bf16",
+   "sample": "all",
+   "split": "heldout",
+   "status": "ok",
+   "path": "eval/cache/v2/heldout.bf16.safetensors",
+   "sha256": "05af17033bbbdad59602632212f94b781014e8207f974e8504760ac31ba7f977",
+   "bytes": 90040,
+   "tensor_sha256": "387312bdae75f51a5b0e6a78c0645f0c1bc1ff95c89bfdd83fc1632dd0b09e55",
+   "computed_at_commit": "9d6a82e9c552f168c25ec98709fad9825f790549"
+  }
+ ],
+ "inputs": {
+  "gate": {
+   "n": 3,
+   "noise_seed": 20261204,
+   "observations": [
+    {
+     "stem": "gate_000560_00147",
+     "text": "surgical_debridement",
+     "frame_sha256": "25efbb49ca392d08744306ac52c7e270932a7971a56364274bc915cb62b93189",
+     "inputs_sha256": "05e3d77dbf8a24612a4bcda3e2b9be9e3b568d6241c3b7e53c8d5de4cd8539e5"
+    },
+    {
+     "stem": "gate_000561_00213",
+     "text": "surgical_debridement",
+     "frame_sha256": "e3bc45283539a4631e609263910a44902aeee9a2b7c993673eb646542f3c9e77",
+     "inputs_sha256": "76c45a71668a048113c355dc4932d3190be61670945f61b35e40f0c5471b7feb"
+    },
+    {
+     "stem": "gate_000562_00130",
+     "text": "surgical_debridement",
+     "frame_sha256": "47744b1c8fdd57de6efb629b97db273c71f02dc1d353cba34d81984c7fd330c4",
+     "inputs_sha256": "7718431e38934eaf19db66f24871a690406b099a432d39ed30c6a2b53d45ff2b"
+    }
+   ]
+  },
+  "heldout": {
+   "n": 3,
+   "noise_seed": 20261204,
+   "observations": [
+    {
+     "stem": "heldout_000563_00159",
+     "text": "surgical_debridement",
+     "frame_sha256": "764bc61a2be5f84a4fa1e83bacb4fb8edd523f0ab92b4184d913cbc60e34fb89",
+     "inputs_sha256": "82094cbef9a2be07e742d7d6ed010dafaeaf69b7683ecb824e883e35df34d90e"
+    },
+    {
+     "stem": "heldout_000564_00278",
+     "text": "surgical_debridement",
+     "frame_sha256": "22b58823daa198ad7c54ae9e0a29ed8f713747a6f342e7842fa18f0105b7badb",
+     "inputs_sha256": "5922edbee3ce40e9162a63e92c357f1e62a6c32917b8cf8e39b7571ba50ea4d7"
+    },
+    {
+     "stem": "heldout_000565_00149",
+     "text": "surgical_debridement",
+     "frame_sha256": "9eaf58da2a29368a7834c6f7dcf2b795668fa11d7f7cc2a8083e0d60d5801d11",
+     "inputs_sha256": "656413ec8b71529940db04d07caacb53399bfede774b17c49c49cc4d61eafa34"
+    }
+   ]
+  }
+ },
+ "created": "2026-12-15T17:55:15+09:00"
+}

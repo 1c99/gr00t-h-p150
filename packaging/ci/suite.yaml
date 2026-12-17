@@ -1,0 +1,29 @@
+# Device CI for tt-med ci-device and tt-med bench (tt-med docs/CI.md). Same commands as the 2026-12-11 p150a runs.
+schema: tt-med-ci/1
+port: gr00t-h-p150
+env:
+  PYTHONPATH: "{repo}/code:$TT_METAL_HOME"
+  HF_HUB_OFFLINE: "1"
+  GR00T_H_GOLDENS: "{data}/goldens.canonical"
+  GR00T_H_WEIGHTS_DIR: "{data}/GR00T-H-N1.7"
+  GR00T_H_QWEN_DIR: "{data}/vlm/Qwen/Qwen3-VL-2B-Instruct"
+device_suite:
+  - step: pcc
+    pytest: ["-q", "-m", "device", "code/tt_gr00t_h/tests/test_pcc_device.py"]
+    env: {GR00T_H_E2E_OUT: "{out}"}
+  - step: e2e
+    pytest: ["-q", "-m", "device", "code/tt_gr00t_h/tests/test_e2e_device.py"]
+    env: {GR00T_H_E2E_OUT: "{out}"}
+bench:
+  - run: fast
+    argv: ["python", "code/scripts/bench.py", "--profile", "fast", "--n", "50", "--goldens", "{data}/goldens.canonical",
+           "--out", "{out}"]
+    metrics:
+      - {name: trace_replay_p50, path: [{stage: device_replay}, p50_ms], unit: ms, better: lower, n: 50,
+         evidence: packaging/evidence/p150/wavefive-r7-9700x/speed/p150_fast.jsonl}
+  - run: accurate
+    argv: ["python", "code/scripts/bench.py", "--profile", "accurate", "--n", "50", "--goldens",
+           "{data}/goldens.canonical", "--out", "{out}"]
+    metrics:
+      - {name: trace_replay_p50, path: [{stage: device_replay}, p50_ms], unit: ms, better: lower, n: 50,
+         evidence: packaging/evidence/p150/wavefive-r7-9700x/speed/p150_accurate.jsonl}

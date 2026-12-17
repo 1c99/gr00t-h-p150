@@ -13,7 +13,7 @@ NVIDIA's GR00T-H-N1.7 surgical vision-language-action policy running on one Tens
 
 - Takes one observation of the UC Berkeley dVRK embodiment (`ucb_dvrk`): the left endoscope frame, the joint and Cartesian state of two PSM arms, and an instruction.
 - Returns a chunk of 50 future actions at 30 Hz: absolute PSM poses (xyz in metres, quaternion xyzw) and jaw angles. The same seed gives the same chunk.
-- Runs the TTNN port on the p150a (`tt`, traced) or the fp32 reference on any CPU (`cpu_fp32`), in two precision profiles: `fast` and `accurate` (the default).
+- Runs the TTNN port on the p150a (`tt`, traced) or the fp32 reference on any CPU (`cpu_fp32`), in two precision profiles: `fast` (bfloat8_b action-head weights, HiFi2 matmuls) and `accurate` (bf16, HiFi4, the default).
 - Serves `POST /predict`, `GET /health` and `GET /info` with FastAPI.
 
 ## Results on Tenstorrent p150a
@@ -28,7 +28,7 @@ NVIDIA's GR00T-H-N1.7 surgical vision-language-action policy running on one Tens
 
 Source: [`speed/p150_accurate.jsonl`](packaging/evidence/p150/wavefive-r7-9700x/speed/p150_accurate.jsonl), [`speed/p150_fast.jsonl`](packaging/evidence/p150/wavefive-r7-9700x/speed/p150_fast.jsonl), [`speed/p150_served_accurate.jsonl`](packaging/evidence/p150/wavefive-r7-9700x/speed/p150_served_accurate.jsonl), [`speed/p150_served_fast.jsonl`](packaging/evidence/p150/wavefive-r7-9700x/speed/p150_served_fast.jsonl) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/gr00t-h-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
 
-Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a**.
+Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a** (it runs; accuracy is in [Accuracy](#accuracy)).
 
 Every speed row with its N, p90 and evidence file: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
@@ -65,9 +65,23 @@ GR00T_H_BACKEND=tt GR00T_H_TRACE=1 python -m uvicorn --port 20000 --lifespan on 
 
 More: [PYTHON.md](PYTHON.md) (Python API), [SERVING.md](SERVING.md) (HTTP server).
 
-## Validation
+## Accuracy
 
-**Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.**
+This check asks one question: does the p150a give the same answer as the same model on a CPU? It does not measure how often the model is right on real cases (clinical or task accuracy).
+
+Accuracy check v2 compares each p150a output with the fp32 output of the same model on a CPU.
+The p150a computes in lower precision than an fp32 CPU, so its answer differs a little from the fp32 answer. To judge how much difference is normal, the same model also ran in bf16 on the CPU. How far that bf16 CPU answer lands from the fp32 answer (`e_ref`) is the **bf16 envelope**: how much the answer naturally moves at bf16 precision. A row passes when the p150a's distance from the fp32 answer (`d_device`) is at most 1.5 x `e_ref` plus a small floor; together that is the `bound`. The rule, the factor and the floors were fixed before anything was measured ([pre-registration](https://github.com/1c99/tt-med/blob/main/docs/GATES_V2_PREREG.md)). An [addendum](https://github.com/1c99/tt-med/blob/main/docs/GATES_V2_1_ADDENDUM.md) of 2026-12-16 added two rules. It changed no constant and re-scored no result, and it discloses two ports measured before it.
+
+| profile | rows | PASS | FAIL | NO-DATA | NOT-GATED | INCONCLUSIVE |
+| --- | --- | --- | --- | --- | --- | --- |
+| `accurate` | 12 | 12 | 0 | 0 | 0 | 0 |
+| `fast` | 12 | 12 | 0 | 0 | 0 | 0 |
+
+Port verdict: **PASS** (no row failed, and at least one passed). Scored on 2026-12-15 on the WAVEFIVE p150a, code at `6ce4007`.
+
+The speed numbers above come from separate runs, not from this check. Commit hashes on this page (for example `6ce4007`) are from the development history, which is not public, so they cannot be looked up in this repository. `results.json` records the commit of the run, and `build_info.json` records the sha256 of the `code/` folder this release ships.
+
+Every row with its numbers: [docs/ACCURACY.md](docs/ACCURACY.md). Evidence: [`cleanroom-v2/results.json`](packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/results.json), [`eval/v2/reference_manifest.v2.json`](eval/v2/reference_manifest.v2.json) (reference manifest).
 
 ## Limitations
 
@@ -80,7 +94,9 @@ More: [PYTHON.md](PYTHON.md) (Python API), [SERVING.md](SERVING.md) (HTTP server
 ## Citation
 
 Cite the upstream release: NVIDIA, [GR00T-H-N1.7](https://huggingface.co/nvidia/GR00T-H-N1.7) (model) and
-[NVIDIA-Medtech/GR00T-H](https://github.com/NVIDIA-Medtech/GR00T-H) (code).
+[NVIDIA-Medtech/GR00T-H](https://github.com/NVIDIA-Medtech/GR00T-H) (code). Papers cited on the original model card:
+[Open-H-Embodiment: A Large-Scale Dataset for Enabling Foundation Models in Medical Robotics](https://arxiv.org/abs/2604.21017)
+and the [GR00T N1 white paper](https://arxiv.org/abs/2503.14734).
 
 ## Model licence and weights
 
