@@ -23,6 +23,8 @@ source:
   tt_metal: {repo: "https://github.com/tenstorrent/tt-metal.git", ref: "18b718f8cc9c9f15ecec754e28489d1dc915dd81"}
   # The import closure of tt_gr00t_h in tt-metal's models/: the tt_dit Qwen3-VL vision tower and text decoder.
   code:
+    # models/common/utility_functions.py (and the other models/common shims) re-export this top-level tt-metal package.
+    - tt_py_test_utils_common
     - models/common/utility_functions.py
     - models/tt_dit/blocks/rope.py
     - models/tt_dit/encoders/__init__.py
@@ -36,7 +38,10 @@ source:
     - models/tt_dit/layers/normalization.py
     - models/tt_dit/parallel/config.py
     - models/tt_dit/parallel/manager.py
+    - models/tt_dit/utils/agmm_rules.py
+    - models/tt_dit/utils/dram_probe.py
     - models/tt_dit/utils/matmul.py
+    - models/tt_dit/utils/mmrs_rules.py
     - models/tt_dit/utils/mochi.py
     - models/tt_dit/utils/padding.py
     - models/tt_dit/utils/progress.py
@@ -93,9 +98,11 @@ verify:
 
 card:
   attribution: >-
-    Derived from [nvidia/GR00T-H-N1.7](https://huggingface.co/nvidia/GR00T-H-N1.7) by NVIDIA, unmodified weights,
-    and NVIDIA's GR00T-H code (github.com/NVIDIA-Medtech/GR00T-H). See the original model card for training data,
-    embodiments and evaluation.
+    Derived from [nvidia/GR00T-H-N1.7](https://huggingface.co/nvidia/GR00T-H-N1.7) by NVIDIA, unmodified weights, and
+    NVIDIA's GR00T-H code (github.com/NVIDIA-Medtech/GR00T-H). Papers cited on the original model card:
+    [Open-H-Embodiment: A Large-Scale Dataset for Enabling Foundation Models in Medical
+    Robotics](https://arxiv.org/abs/2604.21017) and the [GR00T N1 white paper](https://arxiv.org/abs/2503.14734). See
+    the original model card for training data, embodiments and evaluation.
   description: >-
     GR00T-H-N1.7, a 3B-parameter vision-language-action policy for surgical robots: a Qwen3-VL vision tower and the
     first 16 layers of its language model encode the endoscope image and the instruction, and a 32-block
@@ -107,6 +114,8 @@ card:
     Research on surgical robot learning: running the released policy on recorded or simulated dVRK observations,
     comparing it with other policies, and studying its outputs. Not for controlling a robot on a patient, and not
     for patient care.
+  prerequisites: |
+    - About 6.5 GB of free disk for the weights, fetched at serve time
   quickstart: |
     Post the shipped sample (a frame of the Open-H UCB debridement test split, CC-BY-4.0) to `/predict` on the
     server port:
@@ -132,7 +141,7 @@ card:
     inputs. From Python, `tt_gr00t_h.Gr00tH.from_pretrained(backend="tt")` returns a policy object that takes the
     same inputs (`PYTHON.md`).
   performance: |
-    Accuracy validation in progress: the p150a outputs are being compared against fp32 reference outputs, using pass criteria fixed before measurement. Results will be published in v0.2.
+    Accuracy check v2 on the WAVEFIVE p150a, scored 2026-12-15: port verdict PASS; `accurate` 12 PASS; `fast` 12 PASS. It measures agreement with the same model in fp32 on a CPU, not clinical accuracy. Every row with its numbers: https://github.com/1c99/gr00t-h-p150/blob/main/docs/ACCURACY.md
 
     ### Speed on a p150
 

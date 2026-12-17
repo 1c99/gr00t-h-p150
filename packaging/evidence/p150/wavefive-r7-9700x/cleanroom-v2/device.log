@@ -1,0 +1,29 @@
+device accurate gate: 0.6s
+device accurate heldout: 0.2s
+device fast gate: 0.4s
+device fast heldout: 0.2s
+gr00t-h-p150: v2 verdict PASS {'PASS': 24, 'FAIL': 0, 'INCONCLUSIVE': 0, 'NO-DATA': 0, 'NOT-GATED': 0}
+  PASS         accurate:gate.actions_used_pcc: d_device 4.61142e-05 <= 1.5 * 0.000442566 + 1e-05
+  PASS         accurate:gate.actions_used_nrmse: d_device 0.0103582 <= 1.5 * 0.0298586 + 0.002
+  PASS         accurate:gate.psm1_pos_mm_max: d_device 0.372626 <= 1.5 * 1.18104 + 0.1
+  PASS         accurate:gate.psm1_rot_deg_max: d_device 0.76391 <= 1.5 * 2.31089 + 0.1
+  PASS         accurate:gate.psm1_gripper_abs_max: d_device 0.0151742 <= 1.5 * 0.03262 + 0.002
+  PASS         accurate:gate.psm2_gripper_abs_max: d_device 0.0104285 <= 1.5 * 0.024355 + 0.002
+  PASS         accurate:heldout.actions_used_pcc: d_device 9.66211e-05 <= 1.5 * 0.000516432 + 1e-05
+  PASS         accurate:heldout.actions_used_nrmse: d_device 0.0157148 <= 1.5 * 0.0322194 + 0.002
+  PASS         accurate:heldout.psm1_pos_mm_max: d_device 1.23931 <= 1.5 * 1.58157 + 0.1
+  PASS         accurate:heldout.psm1_rot_deg_max: d_device 0.670031 <= 1.5 * 2.76515 + 0.1
+  PASS         accurate:heldout.psm1_gripper_abs_max: d_device 0.00833893 <= 1.5 * 0.0476839 + 0.002
+  PASS         accurate:heldout.psm2_gripper_abs_max: d_device 0.00729987 <= 1.5 * 0.04147 + 0.002
+  PASS         fast:gate.actions_used_pcc: d_device 0.000196213 <= 1.5 * 0.000442566 + 1e-05
+  PASS         fast:gate.actions_used_nrmse: d_device 0.0200584 <= 1.5 * 0.0298586 + 0.002
+  PASS         fast:gate.psm1_pos_mm_max: d_device 1.10627 <= 1.5 * 1.18104 + 0.1
+  PASS         fast:gate.psm1_rot_deg_max: d_device 1.0603 <= 1.5 * 2.31089 + 0.1
+  PASS         fast:gate.psm1_gripper_abs_max: d_device 0.0274898 <= 1.5 * 0.03262 + 0.002
+  PASS         fast:gate.psm2_gripper_abs_max: d_device 0.0108383 <= 1.5 * 0.024355 + 0.002
+  PASS         fast:heldout.actions_used_pcc: d_device 0.000246546 <= 1.5 * 0.000516432 + 1e-05
+  PASS         fast:heldout.actions_used_nrmse: d_device 0.0277156 <= 1.5 * 0.0322194 + 0.002
+  PASS         fast:heldout.psm1_pos_mm_max: d_device 1.77837 <= 1.5 * 1.58157 + 0.1
+  PASS         fast:heldout.psm1_rot_deg_max: d_device 1.07633 <= 1.5 * 2.76515 + 0.1
+  PASS         fast:heldout.psm1_gripper_abs_max: d_device 0.0229318 <= 1.5 * 0.0476839 + 0.002
+  PASS         fast:heldout.psm2_gripper_abs_max: d_device 0.0115609 <= 1.5 * 0.04147 + 0.002
