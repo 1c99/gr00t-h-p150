@@ -58,7 +58,10 @@ source:
 runtime:
   app: "tt_gr00t_h.server.app:app"
   mesh_shape_env: TT_MESH_SHAPE
+  # torch==2.11.0 (CPU wheel) is the WAVEFIVE reference environment and tt-metal 18b718f8's own pin. tt-model reads
+  # that pin only from a local tt-metal tree; source.tt_metal here is a git ref, so it is pinned explicitly.
   packages:
+    - "torch==2.11.0"
     - "numpy>=1.24.4,<2"
     - huggingface_hub
     - safetensors
@@ -95,6 +98,7 @@ verify:
   - "from tt_gr00t_h.arch import GR00T_H_REVISION as r; assert r == '04938f866d67568a28a7ea429216b325768ba834'"
   - "from tt_gr00t_h.tt.profiles import PROFILES; assert set(PROFILES) == {'fast', 'accurate'}"
   - "from models.tt_dit.encoders.qwen3vl.model_qwen3vl import Qwen3VlTextEncoder; from models.tt_dit.encoders.qwen3vl.vision_qwen3vl import Qwen3VlVisionModel"
+  - "import torch; assert torch.__version__ == '2.11.0+cpu', torch.__version__"
 
 card:
   attribution: >-
@@ -167,12 +171,11 @@ card:
     - Samples: `code/tt_gr00t_h/samples/ucb_565_00060.png` and its state are frame 60 of test episode 565 of the "DVRK Surgical Debridement Dataset" (Kush Hari, Ziyang Chen, Ria Jain, Preethi Satish, Sareena Mann, Ken Goldberg; UC Berkeley, 2025), part of [nvidia/PhysicalAI-Robotics-Open-H-Embodiment](https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-Open-H-Embodiment), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The frame is unchanged; the state is read from the episode's parquet file.
     - Media: none shipped.
   related: |
+    - [1c99/cosmos-h-dreams-p150](https://huggingface.co/1c99/cosmos-h-dreams-p150): Cosmos-H-Dreams surgical world model on the p150.
+    - [1c99/nnunet-resenc-p150](https://huggingface.co/1c99/nnunet-resenc-p150): nnU-Net ResEnc 3D CT and MR segmentation on the p150.
     - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
-    - [1c99/medsam-p150](https://huggingface.co/1c99/medsam-p150): MedSAM box-prompted medical image segmentation on the p150.
+    - [1c99/midnight-p150](https://huggingface.co/1c99/midnight-p150): Midnight histology tile embeddings on the p150.
     - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150.
-    - [1c99/medgemma-4b-p150](https://huggingface.co/1c99/medgemma-4b-p150): MedGemma 4B medical image-text model on the p150.
-    - [1c99/flexray-p150](https://huggingface.co/1c99/flexray-p150): FleXray anatomy segmentation in 2D X-ray radiographs on the p150.
-    - [1c99/h-optimus-0-p150](https://huggingface.co/1c99/h-optimus-0-p150): H-optimus-0 pathology tile encoder on the p150.
   license:
     id: other
     name: NVIDIA Open Model License

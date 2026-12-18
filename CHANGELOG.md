@@ -6,6 +6,19 @@ All notable changes to gr00t-h-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-18
+
+### Changed
+
+- `tt-model.yaml` pins `torch==2.11.0` (CPU wheel) in `runtime.packages` and checks it in `verify`, as the WAVEFIVE
+  reference environment and tt-metal `18b718f8` do.
+
+### Fixed
+
+- Model card `related`: it links every other 1c99 package published on the Hugging Face Hub on 2026-12-18
+  (`cosmos-h-dreams-p150`, `nnunet-resenc-p150`, `rad-dino-p150`, `midnight-p150` and `totalsegmentator-p150`) and no
+  unpublished one (those entries were 404 links).
+
 ## [0.2.1] - 2026-12-17
 
 ### Removed
