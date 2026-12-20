@@ -1,0 +1,108 @@
+{
+ "url": "http://127.0.0.1:20102",
+ "info": {
+  "model": "gr00t-h-p150",
+  "name": "gr00t-h-p150",
+  "status": "ok",
+  "version": "0.1.0",
+  "backend": "tt",
+  "profile": "accurate",
+  "embodiment": "ucb_dvrk",
+  "cameras": [
+   "camera_left"
+  ],
+  "state": {
+   "psm1_joints": 7,
+   "psm1_gripper": 1,
+   "psm2_joints": 7,
+   "psm2_gripper": 1,
+   "psm1_pose": 7,
+   "psm2_pose": 7
+  },
+  "actions": [
+   "psm1_pose",
+   "psm1_gripper",
+   "psm2_pose",
+   "psm2_gripper"
+  ],
+  "action_horizon": 50,
+  "revision": "04938f866d67568a28a7ea429216b325768ba834",
+  "inputs": {
+   "embodiment": "ucb_dvrk",
+   "cameras": [
+    "camera_left"
+   ],
+   "frames_per_camera": 1,
+   "image_side_bounds": [
+    1,
+    4096
+   ],
+   "image_encodings": [
+    "base64 PNG",
+    "base64 JPEG",
+    "{rgb8: base64 H*W*3 uint8 row-major, height, width}"
+   ],
+   "state_groups": {
+    "psm1_joints": 7,
+    "psm1_gripper": 1,
+    "psm2_joints": 7,
+    "psm2_gripper": 1,
+    "psm1_pose": 7,
+    "psm2_pose": 7
+   },
+   "state_steps": 1,
+   "action_groups": {
+    "psm1_pose": 7,
+    "psm1_gripper": 1,
+    "psm2_pose": 7,
+    "psm2_gripper": 1
+   },
+   "action_horizon": 50
+  },
+  "outputs": {
+   "actions": "absolute actions per group, action_horizon rows, in the units of the state group of the same name (a pose is xyz + quaternion xyzw)",
+   "timing_ms": [
+    "request",
+    "lock_wait",
+    "model_call",
+    "device",
+    "total"
+   ]
+  },
+  "notes": [
+   "Research use only. The actions are not for controlling a robot on a patient.",
+   "seed (optional) fixes the diffusion noise; /demo uses seed 0."
+  ]
+ },
+ "predict_status": 200,
+ "reference": {
+  "seed": 0,
+  "errors": {
+   "pos_mm": 0.38885682103286034,
+   "rot_deg": 0.5360959118886305,
+   "other": 0.00745120644569397
+  },
+  "limits": {
+   "pos_mm": 1.7691238232205162,
+   "rot_deg": 1.6933884527055787,
+   "other": 0.03116557002067566
+  }
+ },
+ "timing_ms": {
+  "request": 40.74,
+  "lock_wait": 0.0,
+  "model_call": 525.87,
+  "model_call.preprocess": 27.1,
+  "model_call.model": 494.58,
+  "model_call.decode": 4.16,
+  "device": 494.58,
+  "total": 566.62
+ },
+ "bad_requests": {
+  "not_base64": 400,
+  "missing_camera": 422,
+  "missing_state_key": 422,
+  "wrong_state_width": 422
+ },
+ "fail": []
+}

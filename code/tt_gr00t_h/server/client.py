@@ -1,5 +1,5 @@
-"""Standard-library client for the action server: build a /predict body from image files and a state JSON, GET and
-POST JSON.
+"""Standard-library client for the action server (the rgb8 image format also needs numpy and Pillow): build a
+/predict body from image files and a state JSON, GET and POST JSON.
 
     python -m tt_gr00t_h.server.client --url http://127.0.0.1:20000 \
         code/tt_gr00t_h/samples/ucb_565_00060.json
@@ -15,21 +15,31 @@ import urllib.request
 from pathlib import Path
 
 
+def rgb8(path: str | Path) -> dict:
+    """An image file as the server's raw-pixel frame: decoded here (PIL, RGB), so the server skips the decode."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(Image.open(path).convert("RGB"), dtype=np.uint8)
+    return {"rgb8": base64.b64encode(a.tobytes()).decode(), "height": a.shape[0], "width": a.shape[1]}
+
+
 def build_request(images: dict[str, str | Path], state: dict[str, list[float]], instruction: str,
-                  seed: int | None = None) -> dict:
-    body = {"images": {cam: base64.b64encode(Path(p).read_bytes()).decode() for cam, p in images.items()},
+                  seed: int | None = None, image_format: str = "file") -> dict:
+    """image_format `file` sends each image file's bytes (PNG or JPEG) as base64, `rgb8` its decoded pixels."""
+    enc = {"file": lambda p: base64.b64encode(Path(p).read_bytes()).decode(), "rgb8": rgb8}[image_format]
+    body = {"images": {cam: enc(p) for cam, p in images.items()},
             "state": {k: [float(x) for x in v] for k, v in state.items()}, "instruction": instruction}
     if seed is not None:
         body["seed"] = int(seed)
     return body
 
 
-def build_sample_request(sample_json: str | Path, seed: int | None = None) -> dict:
+def build_sample_request(sample_json: str | Path, seed: int | None = None, image_format: str = "file") -> dict:
     """A /predict body from a sample's JSON (images relative to it, state, instruction)."""
     path = Path(sample_json)
     s = json.loads(path.read_text())
     images = {cam: path.parent / name for cam, name in s["images"].items()}
-    return build_request(images, s["state"], s["instruction"], s.get("seed") if seed is None else seed)
+    return build_request(images, s["state"], s["instruction"], s.get("seed") if seed is None else seed, image_format)
 
 
 def _send(req: urllib.request.Request, timeout: float) -> tuple[int, dict]:

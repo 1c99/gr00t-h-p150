@@ -1,5 +1,10 @@
 """FastAPI server: POST /predict with one observation (camera frames, robot state, instruction) -> a 50-step action
-chunk of absolute actions.
+chunk of absolute actions. GET /info, /demo and /health follow TT-Robotics' policy-server contract
+(github.com/jashansinghTT/tacit docs/POLICY-SERVER.md): /info carries the `inputs` block, /demo the shipped sample and
+its fp32 CPU reference chunk.
+
+A camera frame is a base64 PNG or JPEG string, or `{"rgb8": <base64 of the H x W x 3 uint8 pixels, row-major>,
+"height": H, "width": W}`: the raw pixels skip the image decode, which is most of the request time for a 1.4 MB PNG.
 
 Env: GR00T_H_BACKEND (tt | cpu_fp32, default tt), GR00T_H_PROFILE (accurate | fast), GR00T_H_EMBODIMENT (ucb_dvrk),
 GR00T_H_WEIGHTS_DIR, GR00T_H_QWEN_DIR (else the Hub at the pinned revisions), GR00T_H_TRACE (1: one metal trace per
@@ -13,21 +18,26 @@ import base64
 import binascii
 import contextlib
 import io
+import json
 import math
 import os
 import re
 import threading
 import time
+from pathlib import Path
 
 import numpy as np
 from fastapi import FastAPI, HTTPException
 from PIL import Image, UnidentifiedImageError
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from tt_gr00t_h import PACKAGE_REPO, __version__
 from tt_gr00t_h.arch import GR00T_H_REVISION
 
 MODEL = PACKAGE_REPO.split("/")[-1]
+SAMPLE = Path(__file__).resolve().parents[1] / "samples" / "ucb_565_00060.json"
+REFERENCE = SAMPLE.with_suffix(".reference.json")
+IMAGE_ENCODINGS = ["base64 PNG", "base64 JPEG", "{rgb8: base64 H*W*3 uint8 row-major, height, width}"]
 MAX_BYTES = 8 << 20
 MAX_SIDE = 4096
 STATE: dict = {}
@@ -43,21 +53,45 @@ def parse_mesh_shape(text: str) -> tuple[int, int]:
     return nums[0], nums[1]
 
 
+class RawImage(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    rgb8: str
+    height: int = Field(ge=1)
+    width: int = Field(ge=1)
+
+
 class PredictRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    images: dict[str, str]
+    images: dict[str, str | RawImage]
     state: dict[str, list[float]]
     instruction: str
     seed: int | None = None
 
 
-def decode_image(name: str, b64: str) -> np.ndarray:
+def _b64(name: str, b64: str, limit: int) -> bytes:
     try:
         raw = base64.b64decode(b64, validate=True)
     except (binascii.Error, ValueError) as e:
         raise HTTPException(400, f"images.{name} is not valid base64: {e}") from e
-    if len(raw) > MAX_BYTES:
-        raise HTTPException(413, f"images.{name} is over {MAX_BYTES} bytes")
+    if len(raw) > limit:
+        raise HTTPException(413, f"images.{name} is over {limit} bytes")
+    return raw
+
+
+def decode_raw(name: str, img: RawImage) -> np.ndarray:
+    if max(img.height, img.width) > MAX_SIDE:
+        raise HTTPException(413, f"images.{name} is {img.width} x {img.height}; the limit is {MAX_SIDE} a side")
+    raw = _b64(name, img.rgb8, 3 * MAX_SIDE * MAX_SIDE)
+    if len(raw) != img.height * img.width * 3:
+        raise HTTPException(400, f"images.{name}.rgb8 holds {len(raw)} bytes; {img.height} x {img.width} x 3 needs "
+                                 f"{img.height * img.width * 3}")
+    return np.frombuffer(raw, np.uint8).reshape(img.height, img.width, 3)
+
+
+def decode_image(name: str, value: str | RawImage) -> np.ndarray:
+    if isinstance(value, RawImage):
+        return decode_raw(name, value)
+    raw = _b64(name, value, MAX_BYTES)
     try:
         im = Image.open(io.BytesIO(raw))
         if im.format not in ("PNG", "JPEG"):
@@ -138,17 +172,36 @@ def model():
 
 @app.get("/health")
 def health():
-    model()
-    return {"status": "ok"}
+    m = model()
+    return {"status": "ok", "model": MODEL, "device": "blackhole:0" if m.backend == "tt" else "cpu"}
 
 
 @app.get("/info")
 def info():
     m = model()
     emb = m.processor.emb
-    return {"model": MODEL, "version": __version__, "backend": m.backend, "profile": m.profile,
-            "embodiment": emb.tag, "cameras": list(emb.cameras), "state": state_widths(m),
-            "actions": [g.key for g in emb.actions], "action_horizon": emb.horizon, "revision": GR00T_H_REVISION}
+    return {"model": MODEL, "name": MODEL, "status": "ok", "version": __version__, "backend": m.backend,
+            "profile": m.profile, "embodiment": emb.tag, "cameras": list(emb.cameras), "state": state_widths(m),
+            "actions": [g.key for g in emb.actions], "action_horizon": emb.horizon, "revision": GR00T_H_REVISION,
+            "inputs": {"embodiment": emb.tag, "cameras": list(emb.cameras), "frames_per_camera": 1,
+                       "image_side_bounds": [1, MAX_SIDE], "image_encodings": IMAGE_ENCODINGS,
+                       "state_groups": state_widths(m), "state_steps": 1, "action_groups": emb.action_widths(),
+                       "action_horizon": emb.horizon},
+            "outputs": {"actions": "absolute actions per group, action_horizon rows, in the units of the state group "
+                                   "of the same name (a pose is xyz + quaternion xyzw)",
+                        "timing_ms": ["request", "lock_wait", "model_call", "device", "total"]},
+            "notes": ["Research use only. The actions are not for controlling a robot on a patient.",
+                      "seed (optional) fixes the diffusion noise; /demo uses seed 0."]}
+
+
+@app.get("/demo")
+def demo():
+    model()
+    from tt_gr00t_h.server.client import build_sample_request
+
+    ref = json.loads(REFERENCE.read_text())
+    return {"request": build_sample_request(SAMPLE, seed=ref["seed"]),
+            "expected": {"actions": ref["actions"], "reference": f"{ref['backend']} (samples/{REFERENCE.name})"}}
 
 
 @app.post("/predict")
@@ -168,6 +221,8 @@ def predict(req: PredictRequest):
     t3 = time.perf_counter()
     timing = {"request": 1e3 * (t1 - t0), "lock_wait": 1e3 * (t2 - t1), "model_call": 1e3 * (t3 - t2)}
     timing.update({f"model_call.{k}": v for k, v in chunk.timing_ms.items()})
+    if m.backend == "tt" and "model" in chunk.timing_ms:  # the contract's `device`: inputs up, the p150 run, readback
+        timing["device"] = chunk.timing_ms["model"]
     timing["total"] = 1e3 * (time.perf_counter() - t0)
     return {"model": MODEL, "backend": m.backend, "profile": m.profile, "embodiment": m.processor.emb.tag,
             "seed": chunk.seed, "action_horizon": m.processor.emb.horizon,

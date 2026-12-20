@@ -101,6 +101,10 @@ class Embodiment:
         out[: flat.size] = flat
         return out
 
+    def action_widths(self) -> dict[str, int]:
+        """Width of every decoded action group: xyz + quaternion xyzw for REL_XYZ_ROT6D, else the group's own."""
+        return {g.key: 7 if g.rep == "REL_XYZ_ROT6D" else g.dim for g in self.actions}
+
     def decode(self, normalized: np.ndarray, state: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
         """(horizon_max, action_dim) normalised chunk -> {key: (horizon, D)} absolute actions."""
         from scipy.spatial.transform import Rotation

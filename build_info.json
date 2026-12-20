@@ -1,10 +1,10 @@
 {
  "schema": "tt-medical-build-info/1",
  "bundle": "gr00t-h-p150",
- "recorded_at": "2026-12-18T09:50:26Z",
+ "recorded_at": "2026-12-19T06:56:36Z",
  "image": null,
  "image_status": "not built: tt-model package --container needs amd64 Docker; not run",
- "code_sha256": "84c47245b96b123dc51602225782ea70d0a94c71a430889ae28bb2db09f9c8d3",
+ "code_sha256": "b6a84ef307f94ae410af98ea35b9ccce60a341fd2e7321988f0bd5ae4d5df72e",
  "tt_metal": {
   "sha": "18b718f8cc9c9f15ecec754e28489d1dc915dd81",
   "describe": "v0.81.0-rc1",

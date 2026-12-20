@@ -6,6 +6,28 @@ All notable changes to gr00t-h-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-20
+
+### Changed
+
+- The server follows TT-Robotics' policy-server contract: `/info` carries the `inputs` block (cameras, state and
+  action groups with widths, horizon) and an `outputs` block, `GET /demo` returns the shipped sample request with its
+  fp32 CPU reference chunk, `/health` names the model and the device, and `timing_ms.device` reports the p150 part of
+  a call. `tt robotics check` (TT-Robotics 2.1.0b2) now passes in both profiles; it failed on `info.inputs`
+  (`packaging/evidence/p150/wavefive-r7-9700x/fde_contract/`).
+- A camera frame can be sent as raw pixels, `{"rgb8": <base64 of H x W x 3 uint8>, "height", "width"}`, which skips
+  the server's PNG decode: with PNG and rgb8 requests alternating on the p150a (2026-12-19, shared host), the server's
+  request handling falls from about 34 to 7 ms and the client wall p50 from 120.3 to 103.2 ms (`fast`) and 127.0 to
+  109.7 ms (`accurate`). `bench_served.py --image-format file,rgb8` measures both; the README has both rows.
+- CI installs `torch==2.11.0` and `torchvision==0.26.0` (CPU wheels), the versions of the WAVEFIVE reference
+  environment and tt-metal `18b718f8`, instead of the newest wheels.
+
+### Fixed
+
+- Model card `related`: it links every other 1c99 package published on the Hugging Face Hub (`cosmos-h-dreams-p150`,
+  `nnunet-resenc-p150`, `rad-dino-p150`, `midnight-p150`, `totalsegmentator-p150` and `fast-foundationstereo-p150`)
+  and no unpublished one.
+
 ## [0.2.2] - 2026-12-18
 
 ### Changed

@@ -62,15 +62,21 @@ The container image has not been built: `build_info.json` records `image: null`.
 
 | method, path | body | answer |
 |---|---|---|
-| `GET /health` | | `{"status": "ok"}` once the model is loaded, 503 before |
-| `GET /info` | | model, version, backend, profile, embodiment, cameras, state keys and widths, action groups, action horizon, weights revision |
-| `POST /predict` | `{"images": {"camera_left": "<base64 PNG or JPEG>"}, "state": {"psm1_joints": [7], "psm1_gripper": [1], "psm2_joints": [7], "psm2_gripper": [1], "psm1_pose": [7], "psm2_pose": [7]}, "instruction": "surgical_debridement", "seed": 0}` (`seed` optional) | `{"model", "backend", "profile", "embodiment", "seed", "action_horizon": 50, "actions": {"psm1_pose": [[x, y, z, qx, qy, qz, qw] x 50], "psm1_gripper": [[jaw] x 50], "psm2_pose": ..., "psm2_gripper": ...}, "timing_ms": {...}}` |
+| `GET /health` | | `{"status": "ok", "model", "device"}` once the model is loaded (`device` is `blackhole:0` or `cpu`), 503 before |
+| `GET /info` | | model, version, backend, profile, embodiment, cameras, state keys and widths, action groups, action horizon, weights revision, and the `inputs` / `outputs` blocks of TT-Robotics' policy-server contract (`inputs`: cameras, `state_groups` and `action_groups` with widths, `action_horizon`, image encodings) |
+| `GET /demo` | | `{"request": <the shipped sample as a /predict body, seed 0>, "expected": {"actions": <the cpu_fp32 reference chunk>}}`; `tt robotics check` sends it and compares |
+| `POST /predict` | `{"images": {"camera_left": "<base64 PNG or JPEG>" or {"rgb8": "<base64 of H x W x 3 uint8>", "height": H, "width": W}}, "state": {"psm1_joints": [7], "psm1_gripper": [1], "psm2_joints": [7], "psm2_gripper": [1], "psm1_pose": [7], "psm2_pose": [7]}, "instruction": "surgical_debridement", "seed": 0}` (`seed` optional) | `{"model", "backend", "profile", "embodiment", "seed", "action_horizon": 50, "actions": {"psm1_pose": [[x, y, z, qx, qy, qz, qw] x 50], "psm1_gripper": [[jaw] x 50], "psm2_pose": ..., "psm2_gripper": ...}, "timing_ms": {...}}` |
 
 Poses are in the robot's frame, xyz in metres, quaternions xyzw; the 50 setpoints cover the next 50 steps at 30 Hz.
 The same seed gives the same chunk. `python -m tt_gr00t_h.server.client code/tt_gr00t_h/samples/ucb_565_00060.json`
 posts the shipped sample.
 
-Errors: 400 for an image that is not base64, not PNG or JPEG, or not 8-bit; 413 over 8 MiB or over 4096 pixels a
+A frame sent as `rgb8` (the decoded pixels, row-major RGB) skips the server's PNG decode, about 20 ms of a 1.4 MB
+PNG; `python code/scripts/bench_served.py --image-format rgb8` and `client.build_sample_request(..., image_format="rgb8")`
+send it. `timing_ms.device` (tt backend) is the model call on the p150: input upload, trace replay, chunk readback.
+
+Errors: 400 for an image that is not base64, not PNG or JPEG, or not 8-bit, or `rgb8` bytes that are not
+height x width x 3; 413 over 8 MiB or over 4096 pixels a
 side; 422 for a missing or unknown camera or state key, a state key of the wrong width, a non-finite state value,
 an empty instruction, an unknown field or an input layout the port does not run; 500 for a non-finite chunk. Requests run one at a time on the device
 (a lock).

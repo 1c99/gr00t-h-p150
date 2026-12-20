@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "url": "http://127.0.0.1:20102",
+  "model": "gr00t-h-p150",
+  "contract": "full",
+  "request": "demo",
+  "sent": true,
+  "shape_ok": true,
+  "finite": true,
+  "matches_expected": true,
+  "pcc": 0.999972,
+  "pcc_min": 0.999,
+  "max_abs_err": 0.014841,
+  "horizon": 50,
+  "actions": {
+    "psm1_pose": [
+      50,
+      7
+    ],
+    "psm1_gripper": [
+      50,
+      1
+    ],
+    "psm2_pose": [
+      50,
+      7
+    ],
+    "psm2_gripper": [
+      50,
+      1
+    ]
+  },
+  "errors": [],
+  "timing_ms": {
+    "client": 136.85,
+    "server": 120.76,
+    "device": 69.14
+  },
+  "curl": "curl -sS -X POST http://127.0.0.1:20102/predict -H 'Content-Type: application/json' --data-binary @~/scratch/ttrobotics/tacit/data/policy/predict-127.0.0.1-20102.json",
+  "payload": "~/scratch/ttrobotics/tacit/data/policy/predict-127.0.0.1-20102.json",
+  "payload_format": "contract",
+  "notes": []
+}

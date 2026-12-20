@@ -25,8 +25,10 @@ NVIDIA's GR00T-H-N1.7 surgical vision-language-action policy running on one Tens
 | Device eager graph, inputs on the device (p50, N=50) | 71.8 | 74.1 | ms |
 | Python `Gr00tH(...)` call, traced (p50, N=50) | 70.0 | 72.7 | ms |
 | Served `POST /predict`, client wall (p50, N=50) | 99.1 | 102.3 | ms |
+| Served `POST /predict`, PNG frame, client wall (p50, N=50; PNG and rgb8 alternating, shared host, 2026-12-19) | 120.3 | 127.0 | ms |
+| Served `POST /predict`, raw `rgb8` frame, client wall (p50, N=50; PNG and rgb8 alternating, shared host, 2026-12-19) | 103.2 | 109.7 | ms |
 
-Source: [`speed/p150_accurate.jsonl`](packaging/evidence/p150/wavefive-r7-9700x/speed/p150_accurate.jsonl), [`speed/p150_fast.jsonl`](packaging/evidence/p150/wavefive-r7-9700x/speed/p150_fast.jsonl), [`speed/p150_served_accurate.jsonl`](packaging/evidence/p150/wavefive-r7-9700x/speed/p150_served_accurate.jsonl), [`speed/p150_served_fast.jsonl`](packaging/evidence/p150/wavefive-r7-9700x/speed/p150_served_fast.jsonl) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/gr00t-h-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
+Source: [`fde_contract/served/served.paired.accurate.jsonl`](packaging/evidence/p150/wavefive-r7-9700x/fde_contract/served/served.paired.accurate.jsonl), [`fde_contract/served/served.paired.fast.jsonl`](packaging/evidence/p150/wavefive-r7-9700x/fde_contract/served/served.paired.fast.jsonl), [`speed/p150_accurate.jsonl`](packaging/evidence/p150/wavefive-r7-9700x/speed/p150_accurate.jsonl), [`speed/p150_fast.jsonl`](packaging/evidence/p150/wavefive-r7-9700x/speed/p150_fast.jsonl), [`speed/p150_served_accurate.jsonl`](packaging/evidence/p150/wavefive-r7-9700x/speed/p150_served_accurate.jsonl), [`speed/p150_served_fast.jsonl`](packaging/evidence/p150/wavefive-r7-9700x/speed/p150_served_fast.jsonl) in [`packaging/evidence/p150/wavefive-r7-9700x/`](https://github.com/1c99/gr00t-h-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x/).
 
 Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Status: **Runs on p150a** (it runs; accuracy is in [Accuracy](#accuracy)).
 

@@ -30,12 +30,61 @@ def body(raw_state=None, **over):
 
 
 def test_health_and_info(api):
-    assert api.get("/health").json() == {"status": "ok"}
+    assert api.get("/health").json() == {"status": "ok", "model": server.MODEL, "device": "cpu"}
     info = api.get("/info").json()
     assert info["backend"] == "cpu_fp32" and info["profile"] == "accurate" and info["embodiment"] == "ucb_dvrk"
     assert info["cameras"] == ["camera_left"] and info["state"] == STATE_WIDTHS and info["action_horizon"] == HORIZON
     assert info["actions"] == ["psm1_pose", "psm1_gripper", "psm2_pose", "psm2_gripper"]
     assert len(info["revision"]) == 40
+
+
+def test_info_carries_the_tt_robotics_inputs_block(api, stub_policy):
+    """TT-Robotics' policy-server contract (docs/POLICY-SERVER.md): `inputs` names the cameras, the state groups and
+    the action groups with their widths, and the horizon; a /predict answer has exactly those shapes."""
+    inputs = api.get("/info").json()["inputs"]
+    assert {"cameras", "state_groups", "action_groups", "action_horizon"} <= set(inputs)
+    assert inputs["cameras"] == ["camera_left"] and inputs["frames_per_camera"] == 1
+    assert inputs["state_groups"] == STATE_WIDTHS and inputs["action_horizon"] == HORIZON
+    out = api.post("/predict", json=body()).json()
+    assert {k: np.shape(v) for k, v in out["actions"].items()} == {
+        k: (inputs["action_horizon"], w) for k, w in inputs["action_groups"].items()}
+
+
+def test_demo_request_passes_and_names_its_reference(api, stub_policy):
+    demo = api.get("/demo").json()
+    ref = json.loads(server.REFERENCE.read_text())
+    assert demo["expected"]["actions"] == ref["actions"] and demo["request"]["seed"] == ref["seed"] == 0
+    assert demo["request"] == client.build_sample_request(SAMPLE, seed=0)
+    assert api.post("/predict", json=demo["request"]).status_code == 200
+
+
+def rgb8_body(a: np.ndarray, **over) -> dict:
+    img = {"rgb8": base64.b64encode(a.tobytes()).decode(), "height": a.shape[0], "width": a.shape[1], **over}
+    return body(images={"camera_left": img})
+
+
+def test_rgb8_pixels_reach_the_policy_unchanged(api, stub_policy):
+    a = np.random.default_rng(0).integers(0, 256, (48, 64, 3), dtype=np.uint8)
+    assert api.post("/predict", json=rgb8_body(a)).status_code == 200
+    np.testing.assert_array_equal(stub_policy.calls[-1]["frames"]["camera_left"], a)
+
+
+def test_rgb8_of_the_sample_equals_its_png_decode(api, stub_policy):
+    req = client.build_sample_request(SAMPLE, seed=0, image_format="rgb8")
+    assert api.post("/predict", json=client.build_sample_request(SAMPLE, seed=0)).status_code == 200
+    assert api.post("/predict", json=req).status_code == 200
+    png, raw = (c["frames"]["camera_left"] for c in stub_policy.calls[-2:])
+    assert png.shape == (960, 1280, 3)
+    np.testing.assert_array_equal(raw, png)
+
+
+@pytest.mark.parametrize("over,status", [({"height": 47}, 400), ({"rgb8": "%%%"}, 400), ({"height": 0}, 422),
+                                         ({"height": 5000, "width": 1}, 413), ({"depth": 3}, 422)])
+def test_bad_rgb8_frames_are_refused(api, stub_policy, over, status):
+    a = np.zeros((48, 64, 3), np.uint8)
+    r = api.post("/predict", json=rgb8_body(a, **over))
+    assert r.status_code == status, r.text
+    assert not stub_policy.calls
 
 
 def test_starting_server_answers_503():
@@ -60,6 +109,7 @@ def test_predict_returns_the_policy_chunk(api, stub_policy):
     assert call["instruction"] == "surgical_debridement" and call["seed"] == 3
     assert call["frames"]["camera_left"].shape == (48, 64, 3) and call["frames"]["camera_left"].dtype == np.uint8
     assert all(math.isfinite(v) for v in out["timing_ms"].values()) and "model_call" in out["timing_ms"]
+    assert "device" not in out["timing_ms"], "the cpu_fp32 backend has no device time"
 
 
 def test_seed_is_optional(api, stub_policy):

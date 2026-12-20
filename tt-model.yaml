@@ -136,26 +136,30 @@ card:
     curl -s localhost:20000/predict -H 'Content-Type: application/json' -d @req.json
     ```
   usage: |
-    `POST /predict` takes one observation as JSON: `images` (`camera_left`: base64 of a PNG or JPEG frame),
+    `POST /predict` takes one observation as JSON: `images` (`camera_left`: base64 of a PNG or JPEG frame, or
+    `{"rgb8": <base64 of the H x W x 3 uint8 pixels>, "height": H, "width": W}`, which skips the server's decode),
     `state` (`psm1_joints` and `psm2_joints`, 7 values each; `psm1_gripper`, `psm2_gripper`, 1 each; `psm1_pose`,
     `psm2_pose`, xyz + quaternion xyzw, 7 each), `instruction`, and an optional `seed` for the flow-matching noise.
     It returns
     `{"model", "backend", "profile", "embodiment", "seed", "action_horizon": 50, "actions": {"psm1_pose": [[...] x 50], "psm1_gripper": [...], "psm2_pose": [...], "psm2_gripper": [...]}, "timing_ms": {"model_call": "...", "total": "..."}}`.
     The same seed gives the same chunk. `GET /health` and `GET /info` report the server state and the expected
-    inputs. From Python, `tt_gr00t_h.Gr00tH.from_pretrained(backend="tt")` returns a policy object that takes the
+    inputs (`info.inputs` follows TT-Robotics' policy-server contract), and `GET /demo` gives the shipped sample with
+    its fp32 reference chunk, so `tt robotics check` passes against the server. From Python, `tt_gr00t_h.Gr00tH.from_pretrained(backend="tt")` returns a policy object that takes the
     same inputs (`PYTHON.md`).
   performance: |
     Accuracy check v2 on the WAVEFIVE p150a, scored 2026-12-15: port verdict PASS; `accurate` 12 PASS; `fast` 12 PASS. It measures agreement with the same model in fp32 on a CPU, not clinical accuracy. Every row with its numbers: https://github.com/1c99/gr00t-h-p150/blob/main/docs/ACCURACY.md
 
     ### Speed on a p150
 
-    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence in `packaging/evidence/p150/wavefive-r7-9700x/`; `docs/PERFORMANCE.md` has every speed row and how it was measured.
+    Measured on one p150a in the WAVEFIVE test PC (AMD Ryzen 7 9700X, 64 GB DDR5, PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`), batch 1 unless stated. Each number is read from the evidence at https://github.com/1c99/gr00t-h-p150/tree/main/packaging/evidence/p150/wavefive-r7-9700x, and https://github.com/1c99/gr00t-h-p150/blob/main/docs/PERFORMANCE.md has every speed row and how it was measured.
 
     - Action chunk, device trace replay (p50, N=50): 65.5 ms (`fast`), 68.8 ms (`accurate`)
     - Traced call with input upload and action readback (p50, N=50): 66.7 ms (`fast`), 69.9 ms (`accurate`)
     - Device eager graph, inputs on the device (p50, N=50): 71.8 ms (`fast`), 74.1 ms (`accurate`)
     - Python `Gr00tH(...)` call, traced (p50, N=50): 70.0 ms (`fast`), 72.7 ms (`accurate`)
     - Served `POST /predict`, client wall (p50, N=50): 99.1 ms (`fast`), 102.3 ms (`accurate`)
+    - Served `POST /predict`, PNG frame, client wall (p50, N=50; PNG and rgb8 alternating, shared host, 2026-12-19): 120.3 ms (`fast`), 127.0 ms (`accurate`)
+    - Served `POST /predict`, raw `rgb8` frame, client wall (p50, N=50; PNG and rgb8 alternating, shared host, 2026-12-19): 103.2 ms (`fast`), 109.7 ms (`accurate`)
   limitations: |
     - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
     - Research use only. Not for controlling a robot on a patient. NVIDIA describes the released policy as a research model.
@@ -176,6 +180,7 @@ card:
     - [1c99/rad-dino-p150](https://huggingface.co/1c99/rad-dino-p150): RAD-DINO chest X-ray image encoder on the p150.
     - [1c99/midnight-p150](https://huggingface.co/1c99/midnight-p150): Midnight histology tile embeddings on the p150.
     - [1c99/totalsegmentator-p150](https://huggingface.co/1c99/totalsegmentator-p150): TotalSegmentator CT and MR segmentation on the p150.
+    - [1c99/fast-foundationstereo-p150](https://huggingface.co/1c99/fast-foundationstereo-p150): C-Fast-FoundationStereo stereo disparity network on the p150.
   license:
     id: other
     name: NVIDIA Open Model License
