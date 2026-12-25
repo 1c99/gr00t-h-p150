@@ -102,7 +102,7 @@ verify:
 
 card:
   attribution: >-
-    Derived from [nvidia/GR00T-H-N1.7](https://huggingface.co/nvidia/GR00T-H-N1.7) by NVIDIA, unmodified weights, and
+    Built on NVIDIA Cosmos. Derived from [nvidia/GR00T-H-N1.7](https://huggingface.co/nvidia/GR00T-H-N1.7) by NVIDIA, unmodified weights, and
     NVIDIA's GR00T-H code (github.com/NVIDIA-Medtech/GR00T-H). Papers cited on the original model card:
     [Open-H-Embodiment: A Large-Scale Dataset for Enabling Foundation Models in Medical
     Robotics](https://arxiv.org/abs/2604.21017) and the [GR00T N1 white paper](https://arxiv.org/abs/2503.14734). See

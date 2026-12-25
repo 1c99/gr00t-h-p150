@@ -1,6 +1,6 @@
 """GR00T-H-N1.7 (NVIDIA's surgical vision-language-action policy) on a Tenstorrent Blackhole p150."""
 
-__version__ = "0.2.4"
+__version__ = "0.2.5"
 PACKAGE_REPO = "1c99/gr00t-h-p150"
 
 

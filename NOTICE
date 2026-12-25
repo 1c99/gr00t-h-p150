@@ -7,6 +7,8 @@ Hugging Face.
 
 Research use only. Not a medical device. Not for diagnosis or treatment. Not for controlling a robot on a patient.
 
+Built on NVIDIA Cosmos
+
 Model weights (not included in this repository)
   nvidia/GR00T-H-N1.7, commit 04938f866d67568a28a7ea429216b325768ba834
   https://huggingface.co/nvidia/GR00T-H-N1.7

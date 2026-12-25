@@ -6,6 +6,13 @@ All notable changes to gr00t-h-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-25
+
+### Fixed
+
+- README, NOTICE and model card say "Built on NVIDIA Cosmos", as section 3.2 of the NVIDIA Open Model License asks.
+  GR00T-H-N1.7 uses Cosmos-Reason2-2B as its vision-language backbone.
+
 ## [0.2.4] - 2026-12-25
 
 ### Fixed

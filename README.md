@@ -107,6 +107,8 @@ and the [GR00T N1 white paper](https://arxiv.org/abs/2503.14734).
   `04938f866d67568a28a7ea429216b325768ba834`, and the Qwen3-VL configuration, tokenizer and image-processor files of
   [Qwen/Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct) at commit
   `89644892e4d85e24eaac8bacfd4f463576704203`, from Hugging Face the first time it runs.
+- **Built on NVIDIA Cosmos.** GR00T-H-N1.7 uses [nvidia/Cosmos-Reason2-2B](https://huggingface.co/nvidia/Cosmos-Reason2-2B)
+  as its vision-language backbone.
 - **Upstream terms.** GR00T-H-N1.7 is released under the
   [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/)
   ([model card](https://huggingface.co/nvidia/GR00T-H-N1.7)). The Qwen3-VL files are Apache-2.0. Your use of the
