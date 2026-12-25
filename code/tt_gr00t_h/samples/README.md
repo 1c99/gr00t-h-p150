@@ -1,7 +1,7 @@
 # Samples
 
-> **Release v0.2.** The `*.reference.json` files described here are not in this release. Accuracy check v2
-> results are in `docs/ACCURACY.md`.
+> **Release v0.2.** The sample's fp32 reference file described here ships from v0.2.4. It is one example output, not
+> an accuracy result: accuracy check v2 results are in `docs/ACCURACY.md`.
 
 
 One observation of the UCB dVRK debridement task and what the fp32 CPU reference returns for it. The server smoke

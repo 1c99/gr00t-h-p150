@@ -6,6 +6,19 @@ All notable changes to gr00t-h-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-25
+
+### Fixed
+
+- `GET /demo` answered 500 and `server/smoke_test.py` stopped with `FileNotFoundError` before its first `/predict`:
+  `code/tt_gr00t_h/samples/ucb_565_00060.reference.json`, the sample's fp32 CPU reference output, was left out of the
+  release. It ships now. No model or runtime code changes.
+
+### Known issues
+
+- With the `tt` backend the smoke test still stops with `FileNotFoundError`, because its limits are read from
+  `code/tt_gr00t_h/tests/test_e2e_device.gates.json`, which is not shipped (`SERVING.md`).
+
 ## [0.2.3] - 2026-12-20
 
 ### Changed

@@ -35,5 +35,6 @@ Data
   Ken Goldberg; UC Berkeley, 2025), part of nvidia/PhysicalAI-Robotics-Open-H-Embodiment
   (revision e29dda7cabf2a2626634c7822db27695553ae523), CC BY 4.0
   (https://creativecommons.org/licenses/by/4.0/). The frame is unchanged; the state is read from the episode's
-  parquet file. Details: code/tt_gr00t_h/samples/README.md. The repository holds no patient data beyond this
+  parquet file. code/tt_gr00t_h/samples/ucb_565_00060.reference.json is the fp32 CPU output of GR00T-H-N1.7 for
+  that frame and state (not dataset content). Details: code/tt_gr00t_h/samples/README.md. The repository holds no patient data beyond this
   public dataset frame of a robot on a tabletop phantom task.

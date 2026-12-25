@@ -1,8 +1,12 @@
 # Serving GR00T-H-N1.7 (nvidia/GR00T-H-N1.7) on Blackhole with tt-model-manager
 
-> **Release v0.2.** The v1 frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
-> this release; accuracy check v2 results are in `docs/ACCURACY.md`. Commands below that compare
-> with those files (the smoke test's reference check, the device accuracy tests) need them.
+> **Release v0.2.** The v1 frozen gates, the fp32 reference outputs (`*.reference.json`, except the shipped sample's)
+> and the goldens are not in this release; accuracy check v2 results are in `docs/ACCURACY.md`. Commands below that
+> compare with those files (the device accuracy tests, the smoke test with the `tt` backend) need them.
+>
+> The smoke test runs with the `cpu_fp32` backend. With the `tt` backend (1.2 and `container_smoke.sh`) it still
+> stops with `FileNotFoundError`: its limits are read from `code/tt_gr00t_h/tests/test_e2e_device.gates.json`,
+> which is not shipped.
 
 
 This repo is the authoring source of the tt-model container package `1c99/gr00t-h-p150` (`kind: tt-dit-server`,

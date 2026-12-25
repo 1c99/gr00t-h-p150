@@ -1,5 +1,7 @@
 """Release v0.2: the v1 frozen gates, fp32 reference outputs, goldens and v1 accuracy records are not in this repository.
 
+The one exception is the shipped sample's reference (SHIPPED): a test that misses it fails.
+
 Accuracy check v2 results and their evidence ship (docs/ACCURACY.md); the v1 files that older host tests
 read do not. A host test that stops because one of those files is missing is reported as skipped with the path,
 not as a failure. Any other error still fails the test.
@@ -18,6 +20,7 @@ NOT_SHIPPED = (
     "*/packaging/upstream/*/evidence/*", "*/docs/implementation-parity.md", "*/packaging/card_tables.md",
     "*.card.tmpl.yaml", "*/media/demo_transcript.md",
 )
+SHIPPED = "*/samples/ucb_565_00060.reference.json"
 # Tests that need a file or registry field this release leaves out but do not stop on a missing file (they check that
 # committed records exist, or run a subprocess that does). Filled in per repo by ports/tools/v01_public.py.
 REQUIRES_EXCLUDED: tuple[str, ...] = ()
@@ -31,7 +34,7 @@ def pytest_collection_modifyitems(config, items):
 
 def _not_shipped(name: str) -> str | None:
     path = Path(name).absolute().as_posix()
-    if any(fnmatch.fnmatch(path, p) for p in NOT_SHIPPED):
+    if not fnmatch.fnmatch(path, SHIPPED) and any(fnmatch.fnmatch(path, p) for p in NOT_SHIPPED):
         return path
     return None
 

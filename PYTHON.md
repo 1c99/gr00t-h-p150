@@ -1,8 +1,8 @@
 # Python API: GR00T-H-N1.7 (nvidia/GR00T-H-N1.7) on Blackhole
 
-> **Release v0.2.** The v1 frozen gates, the fp32 reference outputs (`*.reference.json`) and the goldens are not in
-> this release; accuracy check v2 results are in `docs/ACCURACY.md`. Commands below that compare
-> with those files (the smoke test's reference check, the device accuracy tests) need them.
+> **Release v0.2.** The v1 frozen gates, the fp32 reference outputs (`*.reference.json`, except the shipped sample's)
+> and the goldens are not in this release; accuracy check v2 results are in `docs/ACCURACY.md`. Commands below that
+> compare with those files (the device accuracy tests, the smoke test with the `tt` backend) need them.
 
 
 Use this API from Python code (a robot control loop, a notebook, an offline evaluation). You do not need the HTTP
