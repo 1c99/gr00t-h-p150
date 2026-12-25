@@ -3,7 +3,7 @@
 Every number below was measured on 2026-12-11 on the platform below, batch 1, the shipped sample with seed 0, and
 is read from the JSON-lines files in [`packaging/evidence/p150/wavefive-r7-9700x/speed/`](../packaging/evidence/p150/wavefive-r7-9700x/speed/).
 
-One p150a in the WAVEFIVE test PC: AMD Ryzen 7 9700X, ASRock B850M, 64 GB DDR5, p150a at PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`, fast dispatch with worker dispatch cores, 11 x 10 compute grid, 1 command queue.
+One p150a in the test PC: AMD Ryzen 7 9700X, ASRock B850M, 64 GB DDR5, p150a at PCIe Gen5 x16, Ubuntu 24.04.5, tt-metal v0.81.0-rc1 `18b718f8`, fast dispatch with worker dispatch cores, 11 x 10 compute grid, 1 command queue.
 
 ## How the rows are measured
 

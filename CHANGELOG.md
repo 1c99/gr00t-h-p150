@@ -6,6 +6,8 @@ All notable changes to gr00t-h-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+- Docs wording only: the machine the numbers were measured on is now called "the test PC". No code, number or link changed.
+
 ## [0.2.5] - 2026-12-25
 
 ### Fixed
@@ -39,7 +41,7 @@ All notable changes to gr00t-h-p150 are listed here. The format follows
   the server's PNG decode: with PNG and rgb8 requests alternating on the p150a (2026-12-19, shared host), the server's
   request handling falls from about 34 to 7 ms and the client wall p50 from 120.3 to 103.2 ms (`fast`) and 127.0 to
   109.7 ms (`accurate`). `bench_served.py --image-format file,rgb8` measures both; the README has both rows.
-- CI installs `torch==2.11.0` and `torchvision==0.26.0` (CPU wheels), the versions of the WAVEFIVE reference
+- CI installs `torch==2.11.0` and `torchvision==0.26.0` (CPU wheels), the versions of the test PC's reference
   environment and tt-metal `18b718f8`, instead of the newest wheels.
 
 ### Fixed
@@ -52,7 +54,7 @@ All notable changes to gr00t-h-p150 are listed here. The format follows
 
 ### Changed
 
-- `tt-model.yaml` pins `torch==2.11.0` (CPU wheel) in `runtime.packages` and checks it in `verify`, as the WAVEFIVE
+- `tt-model.yaml` pins `torch==2.11.0` (CPU wheel) in `runtime.packages` and checks it in `verify`, as the test PC's
   reference environment and tt-metal `18b718f8` do.
 
 ### Fixed
@@ -80,9 +82,9 @@ All notable changes to gr00t-h-p150 are listed here. The format follows
 ### Added
 
 - `packaging/ci/suite.yaml`: the device suite, the device-test failures the card lists, and the card speed rows, for
-  `tt-med ci-device` and `tt-med bench`. `packaging/ci/bench_baseline.json`: those speed rows from the WAVEFIVE
+  `tt-med ci-device` and `tt-med bench`. `packaging/ci/bench_baseline.json`: those speed rows from the test PC
   evidence, the baseline for the 15% regression check.
-- Accuracy check v2 results from the WAVEFIVE p150a: every row with its numbers in
+- Accuracy check v2 results from the test PC's p150a: every row with its numbers in
   [docs/ACCURACY.md](docs/ACCURACY.md), the evidence in `packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/` and
   the reference manifest `eval/v2/reference_manifest.v2.json`.
 
@@ -99,5 +101,5 @@ All notable changes to gr00t-h-p150 are listed here. The format follows
 - TTNN port of GR00T-H-N1.7 (`nvidia/GR00T-H-N1.7`) for one Tenstorrent p150a, serving the `ucb_dvrk` embodiment, with `fast` and `accurate` profiles and a metal trace of the policy.
 - fp32 CPU reference backend (`cpu_fp32`), host observation processor and action decoder.
 - FastAPI server (`POST /predict`, `GET /health`, `GET /info`), Python API (`PYTHON.md`) and serving notes (`SERVING.md`).
-- Speed evidence from the WAVEFIVE test PC, 2026-12-11, in `packaging/evidence/p150/wavefive-r7-9700x/` and `docs/PERFORMANCE.md`.
+- Speed evidence from the test PC, 2026-12-11, in `packaging/evidence/p150/wavefive-r7-9700x/` and `docs/PERFORMANCE.md`.
 - Validation method in `docs/VALIDATION.md`; accuracy validation results are not published yet.
