@@ -190,7 +190,7 @@ def info():
             "outputs": {"actions": "absolute actions per group, action_horizon rows, in the units of the state group "
                                    "of the same name (a pose is xyz + quaternion xyzw)",
                         "timing_ms": ["request", "lock_wait", "model_call", "device", "total"]},
-            "notes": ["Research use only. The actions are not for controlling a robot on a patient.",
+            "notes": ["Research use only. Not for a real robot or any hazardous use.",
                       "seed (optional) fixes the diffusion noise; /demo uses seed 0."]}
 
 

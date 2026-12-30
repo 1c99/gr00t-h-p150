@@ -161,7 +161,8 @@ card:
     - Served `POST /predict`, PNG frame, client wall (p50, N=50; PNG and rgb8 alternating, shared host, 2026-12-19): 120.3 ms (`fast`), 127.0 ms (`accurate`)
     - Served `POST /predict`, raw `rgb8` frame, client wall (p50, N=50; PNG and rgb8 alternating, shared host, 2026-12-19): 103.2 ms (`fast`), 109.7 ms (`accurate`)
   limitations: |
-    - Research use only. Not a medical device. Not for a real robot or any hazardous use.
+    - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
+    - Not for a real robot or any hazardous use.
     - NVIDIA describes the released policy as a research model.
     - One embodiment, `ucb_dvrk`, with the left camera only. The host decoder refuses an embodiment it does not port.
     - Batch 1. Each prompt layout builds its own device constants on first use, and with trace on one trace is live at a time.

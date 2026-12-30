@@ -24,4 +24,4 @@ H.264 video and saved as PNG; no pixel was changed. The stereo right frame is no
 `code/scripts/make_sample_refs.py` cut the frame and wrote the reference (transformers 5.12.1, torch 2.11.0 CPU,
 GR00T-H-N1.7 at `04938f866d67568a28a7ea429216b325768ba834`).
 
-Research use only. The actions are not for controlling a robot on a patient.
+Research use only. Not for a real robot or any hazardous use.

@@ -23,7 +23,7 @@ Every reference was recomputed from scratch on the test PC, which is why the evi
 - The port verdict is FAIL if any row fails, else INCONCLUSIVE if any row is inconclusive, else PASS if any row passes, else NO-DATA.
 - Splits: `sample` is the input that ships with the port. `gate` and `heldout` are two fixed sets of cases chosen before the run. The names come from the earlier v1 check, where `gate` cases set the thresholds and `heldout` cases tested them; here both are judged by the same rule. `heldout` means kept out of that choice, not necessarily out of the model's training data.
 - Metrics by type: similarity: `actions_used_pcc`; relative_error: `actions_used_nrmse`; abs_mm: `psm1_pos_mm_max`; abs_deg: `psm1_rot_deg_max`; abs_unitless: `psm1_gripper_abs_max`, `psm2_gripper_abs_max`. Each name says what is compared with fp32 (`cosine`, `pcc`: similarity, 1 is identical; `dice`, `agreement`: overlap, 1 is identical; `err`, `delta`, `nrmse`, `mm`, `deg`: an error, 0 is identical).
-- Commit hashes on this page (for example `6ce4007`) are from the development history, which is not public, so they cannot be looked up in this repository. `results.json` records the commit of the run, and `build_info.json` records the sha256 of the `code/` folder this release ships.
+- Commit hashes on this page (for example `6ce4007`) are from the development history, which is not public, so they cannot be looked up in this repository. `results.json` records the commit of the run, and `build_info.json` records the sha256 of the packaged `code/` folder (this repository's `code/` plus the tt-metal modules that `tt-model.yaml` lists under `source.code`), so it is not the hash of `code/` here alone.
 
 ## `accurate` profile
 
@@ -80,13 +80,25 @@ The reference tensors themselves are not shipped; the manifest records the sha25
 
 ## Reproduce
 
-The run needs this port installed in the tt-metal Python environment and a p150a. The CPU settings below are the pre-registered ones; `results.json` records them under `host.env`. The references ran with torch `2.7.1+cpu`.
+The run uses two Python environments and one checkout: `refs` needs it without uncommitted changes and saves the
+inputs and reference outputs under `eval/cache/v2/`, which `device` and `score` read.
+
+- `refs`, the fp32 and bf16 CPU references, runs NVIDIA's own GR00T-H code, not the tt-metal environment: the `python3.10` environment that `code/scripts/make_goldens.py` describes (torch `2.7.1+cpu`, transformers 4.57.3, diffusers 0.35.1, [GR00T-H](https://github.com/NVIDIA-Medtech/GR00T-H) at `d8369db7c85ae0ae9f2cbd08b5ec2ca52d69af55` installed with `pip install --no-deps -e <GR00T-H folder>`), with pandas, pyarrow (below 26, for NumPy 1.x) and av, this repository's `code/` on `PYTHONPATH`, on an x86 CPU with AVX2.
+- `device` and `score` run in the tt-metal Python environment with this port installed, on a p150a.
+
+`GR00T_H_DATA` names one data folder. Set it: unset, `fetch_samples.sh` writes to `./data` and the run reads `~/data/gr00t-h-p150`. It holds `GR00T-H-N1.7/` (the checkpoint at its pinned revision), `vlm/Qwen/Qwen3-VL-2B-Instruct/` (config, tokenizer and image processor) and `open-h/`, which `fetch_samples.sh` writes. `device` takes the weights from `GR00T_H_WEIGHTS_DIR` and `GR00T_H_QWEN_DIR`, else the Hub.
+
+The CPU settings below are the pre-registered ones; `results.json` records them under `host.env`.
 
 ```bash
 export ATEN_CPU_CAPABILITY=avx2 MKL_CBWR=AVX2,STRICT ONEDNN_MAX_CPU_ISA=AVX2 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8
-python code/scripts/cleanroom_v2.py refs     # fp32 and bf16 CPU references and their manifest
-python code/scripts/cleanroom_v2.py device   # every profile on the p150a, then the scores
-python code/scripts/cleanroom_v2.py score    # the verdicts again, from the saved outputs
+export GR00T_H_DATA=<data folder>
+bash code/scripts/fetch_samples.sh
+hf download nvidia/GR00T-H-N1.7 --revision 04938f866d67568a28a7ea429216b325768ba834 --local-dir "$GR00T_H_DATA/GR00T-H-N1.7"
+hf download Qwen/Qwen3-VL-2B-Instruct --revision 89644892e4d85e24eaac8bacfd4f463576704203 --local-dir "$GR00T_H_DATA/vlm/Qwen/Qwen3-VL-2B-Instruct" --exclude "*.safetensors"
+PYTHONPATH=code python code/scripts/cleanroom_v2.py refs     # in the GR00T-H environment
+python code/scripts/cleanroom_v2.py device                   # in the tt-metal environment: every profile, then the scores
+python code/scripts/cleanroom_v2.py score                    # the verdicts again, from the saved outputs
 ```
 
-The inputs of each split are listed, with their sha256, under `inputs` in the reference manifest. The reference tensors are not shipped: compare the ones you recompute with the sha256 values in the manifest.
+The inputs of each split are listed, with their sha256, under `inputs` in the reference manifest. The reference tensors are not shipped. `refs` rewrites `eval/v2/reference_manifest.v2.json` in your checkout and `device` and `score` rewrite `results.json`, so compare your values with the committed ones (`git diff`).

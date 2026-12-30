@@ -6,6 +6,34 @@ All notable changes to gr00t-h-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-31
+
+### Fixed
+
+- The `data` extra now installs `pyarrow<26` (26 and later need NumPy 2). Checked on 2026-12-31 on Linux with Python
+  3.12, in clean venvs with the CPU wheels of torch and torchvision installed first and then
+  `uv pip install --python <venv python> -e '.[data]'`: before this change no pyarrow was installed and pandas could not
+  write a parquet file (no engine), while `make_sample_refs.py` reads parquet files; a plain `pyarrow` got 27.0.0 with numpy 1.26.4 and
+  `import pyarrow` failed with `ImportError: pyarrow requires NumPy 2.0 or newer, found 1.26.4`; with the pin it got
+  25.0.1 and a parquet file was written and read back.
+- `docs/PERFORMANCE.md` has the two 2026-12-19 served rows (PNG and raw `rgb8`) that the README and the model card
+  already cited, and no longer says every number is of 2026-12-11.
+- `docs/ACCURACY.md` says how to reproduce the check: two Python environments and the data folder.
+- README and `docs/ACCURACY.md`: `build_info.json`'s `code_sha256` is the hash of the packaged `code/` folder, not of
+  this repository's `code/` alone.
+- `SERVING.md` said no container image had been built. The Hugging Face package carries one, built on 2026-12-25 from
+  v0.2.5. The `/predict` size limits now name `rgb8` separately.
+
+### Changed
+
+- The `/info` notes (`code/tt_gr00t_h/server/app.py`) and `code/tt_gr00t_h/samples/README.md` now say "Research use
+  only. Not for a real robot or any hazardous use."; `code/tt_gr00t_h/tests/test_server_host.py` checks the note. The
+  container image in the Hugging Face package is unchanged, so its `/info` keeps the old sentence and version 0.2.5.
+- Model card Limitations: the research-use sentence about medical use, then "Not for a real robot or any hazardous use."
+- `__version__` is 0.2.7, equal to the release tag. Under `code/`, this release changes only
+  `tt_gr00t_h/__init__.py`, `tt_gr00t_h/server/app.py`, `tt_gr00t_h/samples/README.md` and
+  `tt_gr00t_h/tests/test_server_host.py`.
+
 ## [0.2.6] - 2026-12-31
 
 ### Changed

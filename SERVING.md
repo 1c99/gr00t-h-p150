@@ -60,7 +60,9 @@ tt-model package --container tt-model.yaml --out <out>
 bash code/scripts/container_smoke.sh <out>/gr00t-h-p150 20000 --profile accurate
 ```
 
-The container image has not been built: `build_info.json` records `image: null`.
+This repository's `build_info.json` was recorded before any image was built (`image: null`). The Hugging Face
+package `1c99/gr00t-h-p150` carries an image built on 2026-12-25 from tag v0.2.5, recorded in the package's own
+`build_info.json`.
 
 ## 3. Endpoints
 
@@ -80,8 +82,8 @@ PNG; `python code/scripts/bench_served.py --image-format rgb8` and `client.build
 send it. `timing_ms.device` (tt backend) is the model call on the p150: input upload, trace replay, chunk readback.
 
 Errors: 400 for an image that is not base64, not PNG or JPEG, or not 8-bit, or `rgb8` bytes that are not
-height x width x 3; 413 over 8 MiB or over 4096 pixels a
-side; 422 for a missing or unknown camera or state key, a state key of the wrong width, a non-finite state value,
+height x width x 3; 413 for a PNG or JPEG over 8 MiB,
+`rgb8` data over 48 MiB or a frame over 4096 pixels a side; 422 for a missing or unknown camera or state key, a state key of the wrong width, a non-finite state value,
 an empty instruction, an unknown field or an input layout the port does not run; 500 for a non-finite chunk. Requests run one at a time on the device
 (a lock).
 

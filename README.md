@@ -81,7 +81,7 @@ The p150a computes in lower precision than an fp32 CPU, so its answer differs a 
 
 Port verdict: **PASS** (no row failed, and at least one passed). Scored on 2026-12-15 on the test PC's p150a, code at `6ce4007`.
 
-The speed numbers above come from separate runs, not from this check. Commit hashes on this page (for example `6ce4007`) are from the development history, which is not public, so they cannot be looked up in this repository. `results.json` records the commit of the run, and `build_info.json` records the sha256 of the `code/` folder this release ships.
+The speed numbers above come from separate runs, not from this check. Commit hashes on this page (for example `6ce4007`) are from the development history, which is not public, so they cannot be looked up in this repository. `results.json` records the commit of the run, and `build_info.json` records the sha256 of the packaged `code/` folder (this repository's `code/` plus the tt-metal modules that `tt-model.yaml` lists under `source.code`), so it is not the hash of `code/` here alone.
 
 Every row with its numbers: [docs/ACCURACY.md](docs/ACCURACY.md). Evidence: [`cleanroom-v2/results.json`](packaging/evidence/p150/wavefive-r7-9700x/cleanroom-v2/results.json), [`eval/v2/reference_manifest.v2.json`](eval/v2/reference_manifest.v2.json) (reference manifest).
 

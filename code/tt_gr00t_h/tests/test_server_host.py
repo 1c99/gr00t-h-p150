@@ -36,6 +36,7 @@ def test_health_and_info(api):
     assert info["cameras"] == ["camera_left"] and info["state"] == STATE_WIDTHS and info["action_horizon"] == HORIZON
     assert info["actions"] == ["psm1_pose", "psm1_gripper", "psm2_pose", "psm2_gripper"]
     assert len(info["revision"]) == 40
+    assert info["notes"][0] == "Research use only. Not for a real robot or any hazardous use."
 
 
 def test_info_carries_the_tt_robotics_inputs_block(api, stub_policy):
