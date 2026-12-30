@@ -116,7 +116,7 @@ card:
     (xyz in metres, quaternion xyzw) and jaw angles for the next 50 steps at 30 Hz.
   intended_use: >-
     Research on surgical robot learning: running the released policy on recorded or simulated dVRK observations,
-    comparing it with other policies, and studying its outputs. Not for controlling a robot on a patient, and not
+    comparing it with other policies, and studying its outputs. Not for a real robot or any hazardous use, and not
     for patient care.
   prerequisites: |
     - About 6.5 GB of free disk for the weights, fetched at serve time
@@ -161,8 +161,8 @@ card:
     - Served `POST /predict`, PNG frame, client wall (p50, N=50; PNG and rgb8 alternating, shared host, 2026-12-19): 120.3 ms (`fast`), 127.0 ms (`accurate`)
     - Served `POST /predict`, raw `rgb8` frame, client wall (p50, N=50; PNG and rgb8 alternating, shared host, 2026-12-19): 103.2 ms (`fast`), 109.7 ms (`accurate`)
   limitations: |
-    - Research use only. Not a medical device, not for diagnosis, and not for any clinical decision.
-    - Research use only. Not for controlling a robot on a patient. NVIDIA describes the released policy as a research model.
+    - Research use only. Not a medical device. Not for a real robot or any hazardous use.
+    - NVIDIA describes the released policy as a research model.
     - One embodiment, `ucb_dvrk`, with the left camera only. The host decoder refuses an embodiment it does not port.
     - Batch 1. Each prompt layout builds its own device constants on first use, and with trace on one trace is live at a time.
     - Agreement with fp32 was measured on six observations of one task. No rollout ran, so task success was not measured.

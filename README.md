@@ -1,4 +1,4 @@
-**Research use only. Not a medical device. Not for diagnosis or treatment.**
+**Research use only. Not a medical device. Not for a real robot or any hazardous use.**
 
 # GR00T-H-N1.7 on Tenstorrent p150a
 
@@ -87,7 +87,7 @@ Every row with its numbers: [docs/ACCURACY.md](docs/ACCURACY.md). Evidence: [`cl
 
 ## Limitations
 
-- Research use only. Not for controlling a robot on a patient. NVIDIA describes the released policy as a research model.
+- Research use only. Not a medical device. Not for a real robot or any hazardous use. Not for patient care. NVIDIA describes the released policy as a research model.
 - One embodiment, `ucb_dvrk`, with the left camera only. The host decoder refuses an embodiment it does not port.
 - Batch 1. Each prompt layout builds its own device constants on first use, and with trace on one trace is live at a time.
 - Agreement with fp32 was measured on six observations of one task. No rollout ran, so task success was not measured.

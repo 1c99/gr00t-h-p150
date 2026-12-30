@@ -86,4 +86,4 @@ The model zeroes the robot state for `ucb_dvrk` (trained with state dropout 1.0)
 the chunk; the poses still set the reference frame of the relative actions. A non-finite chunk raises
 `FloatingPointError`; a missing camera or state key raises `KeyError`.
 
-Research use only. Not a medical device, and the actions are not for controlling a robot on a patient.
+Research use only. Not a medical device. Not for a real robot or any hazardous use.

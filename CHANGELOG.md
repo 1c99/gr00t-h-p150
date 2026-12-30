@@ -6,6 +6,12 @@ All notable changes to gr00t-h-p150 are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-31
+
+### Changed
+
+- The research-use banner now reads "Research use only. Not a medical device. Not for a real robot or any hazardous use."
+  (README, NOTICE, model card, PYTHON.md and SERVING.md). No model or runtime code, number, gate or verdict changed.
 - docs: NOTICE now carries tt-metal's NOTICE lines and the adapted files' copyright lines (Apache-2.0 section 4(d)).
 - Docs wording only: the machine the numbers were measured on is now called "the test PC". No code, number or link changed.
 

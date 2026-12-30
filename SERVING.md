@@ -85,4 +85,4 @@ side; 422 for a missing or unknown camera or state key, a state key of the wrong
 an empty instruction, an unknown field or an input layout the port does not run; 500 for a non-finite chunk. Requests run one at a time on the device
 (a lock).
 
-Research use only. Not a medical device, and the actions are not for controlling a robot on a patient.
+Research use only. Not a medical device. Not for a real robot or any hazardous use.
